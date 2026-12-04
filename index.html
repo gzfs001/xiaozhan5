@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d12">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:,">
+<title>小展智能</title>
+<!-- 填 API 密钥：用记事本 / VS Code 打开本文件，Ctrl + F 搜索 AGNES_API_KEY，修改唯一的赋值行（位于下方 <script> 开头）即可。其余参数已全部配好。 -->
+<style>
+/* ============================================================
+   小展智能 · 侧边栏版
+   图标全部由 CSS 绘制：不含矢量标签，也不含表情符号
+   ============================================================ */
+:root{
+  color-scheme:dark;
+  --ac:#6a8dff;--ac2:#9b6dff;--ac-soft:rgba(106,141,255,.16);
+  --bg:#0d0d12;--side:#131319;--card:#191920;--card2:#202028;--input:#22222b;
+  --fg:#f2f2f5;--fg2:#9898a4;--fg3:#6a6a76;
+  --line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);
+  --danger:#ff5d57;--ok:#3ddc84;
+  --r-s:10px;--r-m:14px;--r-l:20px;--r-xl:26px;
+  --ease:cubic-bezier(.2,0,0,1);
+  --fs:15px;
+  --side-w:268px;
+}
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f4f5f8;--side:#ffffff;--card:#ffffff;--card2:#f0f1f5;--input:#f0f1f5;
+  --fg:#17171d;--fg2:#63636e;--fg3:#90909c;
+  --line:rgba(0,0,0,.09);--line2:rgba(0,0,0,.05);
+  --ac-soft:rgba(106,141,255,.13);
+  --side-w:268px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:"Segoe UI Variable Display","Segoe UI","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:var(--fs);overflow:hidden;transition:background .2s var(--ease),color .2s var(--ease)}
+button,input,textarea,select{font-family:inherit;color:inherit;font-size:inherit}
+button{cursor:pointer}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+/* ============ 纯 CSS 图标 ============ */
+.ic{position:relative;display:inline-block;width:20px;height:20px;flex:0 0 20px;vertical-align:middle;color:inherit}
+.ic::before,.ic::after{content:'';position:absolute;box-sizing:border-box;display:block}
+.ic-menu::before{left:2px;top:5px;width:16px;height:2px;border-radius:2px;background:currentColor;box-shadow:0 5px 0 currentColor,0 10px 0 currentColor}
+.ic-plus::before{left:2px;top:9px;width:16px;height:2px;border-radius:2px;background:currentColor}
+.ic-plus::after{left:9px;top:2px;width:2px;height:16px;border-radius:2px;background:currentColor}
+.ic-close::before{left:3px;top:9px;width:14px;height:2px;border-radius:2px;background:currentColor;transform:rotate(45deg)}
+.ic-close::after{left:3px;top:9px;width:14px;height:2px;border-radius:2px;background:currentColor;transform:rotate(-45deg)}
+.ic-back::before{left:5px;top:5px;width:9px;height:9px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.ic-back::after{left:6px;top:9px;width:12px;height:2px;border-radius:2px;background:currentColor}
+.ic-chev::before{left:6px;top:6px;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
+.ic-send::before{left:2px;top:3px;width:16px;height:14px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%,26% 50%)}
+.ic-send::after{left:8px;top:8px;width:9px;height:2px;background:currentColor;opacity:.55}
+.ic-search::before{left:2px;top:2px;width:12px;height:12px;border:2px solid currentColor;border-radius:50%}
+.ic-search::after{left:13px;top:13px;width:7px;height:2px;border-radius:2px;background:currentColor;transform:rotate(45deg)}
+.ic-settings::before{left:1px;top:1px;width:18px;height:18px;border-radius:50%;
+  background:conic-gradient(currentColor 0 22deg,transparent 22deg 45deg,currentColor 45deg 67deg,transparent 67deg 90deg,currentColor 90deg 112deg,transparent 112deg 135deg,currentColor 135deg 157deg,transparent 157deg 180deg,currentColor 180deg 202deg,transparent 202deg 225deg,currentColor 225deg 247deg,transparent 247deg 270deg,currentColor 270deg 292deg,transparent 292deg 315deg,currentColor 315deg 337deg,transparent 337deg 360deg)}
+.ic-settings::after{left:6px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--card);border:2px solid currentColor}
+.ic-sliders::before{left:2px;top:4px;width:16px;height:2px;border-radius:2px;background:currentColor;box-shadow:0 6px 0 currentColor,0 12px 0 currentColor}
+.ic-sliders::after{left:10px;top:2px;width:6px;height:6px;border-radius:50%;background:var(--card);border:2px solid currentColor;box-shadow:0 6px 0 -1px var(--card),0 6px 0 1px currentColor,0 12px 0 -1px var(--card),0 12px 0 1px currentColor}
+.ic-chat::before{left:2px;top:3px;width:16px;height:12px;border:2px solid currentColor;border-radius:5px}
+.ic-chat::after{left:5px;top:14px;width:6px;height:5px;background:currentColor;clip-path:polygon(0 0,100% 0,0 100%)}
+.ic-image::before{left:2px;top:3px;width:16px;height:14px;border:2px solid currentColor;border-radius:3px}
+.ic-image::after{left:4px;top:10px;width:12px;height:6px;background:currentColor;clip-path:polygon(0 100%,38% 20%,58% 62%,78% 40%,100% 100%);opacity:.85}
+.ic-camera::before{left:1px;top:5px;width:18px;height:12px;border:2px solid currentColor;border-radius:3px}
+.ic-camera::after{left:7px;top:8px;width:6px;height:6px;border:2px solid currentColor;border-radius:50%}
+.ic-mic::before{left:7px;top:2px;width:6px;height:10px;border:2px solid currentColor;border-radius:4px}
+.ic-mic::after{left:4px;top:10px;width:12px;height:8px;border:2px solid currentColor;border-top:0;border-radius:0 0 7px 7px;box-shadow:0 5px 0 -4px currentColor,-4px 7px 0 -3px currentColor,4px 7px 0 -3px currentColor}
+.ic-call::before{left:3px;top:3px;width:14px;height:14px;border:2px solid currentColor;border-radius:50% 50% 50% 4px;transform:rotate(-45deg)}
+.ic-call::after{left:8px;top:8px;width:5px;height:5px;border-radius:50%;background:currentColor}
+.ic-record::before{left:4px;top:4px;width:12px;height:12px;border-radius:50%;background:currentColor}
+.ic-record::after{left:1px;top:1px;width:18px;height:18px;border:2px solid currentColor;border-radius:50%;opacity:.4}
+.ic-wave::before{left:3px;top:6px;width:2px;height:8px;border-radius:2px;background:currentColor;box-shadow:4px -3px 0 currentColor,8px 2px 0 currentColor,12px -4px 0 currentColor}
+.ic-wave::after{left:3px;top:6px;width:2px;height:8px;border-radius:2px;background:currentColor;opacity:.35}
+.ic-stop::before{left:5px;top:5px;width:10px;height:10px;border-radius:2px;background:currentColor}
+.ic-pen::before{left:3px;top:9px;width:14px;height:3px;border-radius:2px;background:currentColor;transform:rotate(-45deg)}
+.ic-pen::after{left:2px;top:12px;width:6px;height:6px;background:currentColor;clip-path:polygon(0 0,100% 100%,0 100%)}
+.ic-book::before{left:2px;top:3px;width:16px;height:14px;border:2px solid currentColor;border-radius:2px;background:linear-gradient(90deg,transparent 46%,currentColor 46%,currentColor 54%,transparent 54%)}
+.ic-book::after{left:8px;top:3px;width:2px;height:14px;background:currentColor;opacity:.4}
+.ic-check::before{left:5px;top:4px;width:8px;height:12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(42deg)}
+.ic-trash::before{left:4px;top:5px;width:12px;height:12px;border:2px solid currentColor;border-top:0;border-radius:0 0 3px 3px}
+.ic-trash::after{left:2px;top:3px;width:16px;height:2px;border-radius:2px;background:currentColor;box-shadow:6px 4px 0 -3px currentColor,10px 4px 0 -3px currentColor}
+.ic-copy::before{left:2px;top:2px;width:11px;height:11px;border:2px solid currentColor;border-radius:2px}
+.ic-copy::after{left:7px;top:7px;width:11px;height:11px;border:2px solid currentColor;border-radius:2px;background:var(--card)}
+.ic-user::before{left:6px;top:2px;width:8px;height:8px;border:2px solid currentColor;border-radius:50%}
+.ic-user::after{left:3px;top:11px;width:14px;height:8px;border:2px solid currentColor;border-bottom:0;border-radius:8px 8px 0 0}
+.ic-spark::before{left:3px;top:1px;width:14px;height:18px;background:currentColor;clip-path:polygon(50% 0,60% 38%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 38%)}
+.ic-bolt::before{left:4px;top:1px;width:12px;height:18px;background:currentColor;clip-path:polygon(58% 0,12% 54%,45% 54%,32% 100%,88% 42%,54% 42%)}
+.ic-sun::before{left:6px;top:6px;width:8px;height:8px;border:2px solid currentColor;border-radius:50%}
+.ic-sun::after{left:9px;top:0px;width:2px;height:4px;border-radius:2px;background:currentColor;box-shadow:0 16px 0 currentColor,7px 8px 0 currentColor,-7px 8px 0 currentColor,5px 2px 0 -1px currentColor,-5px 2px 0 -1px currentColor,5px 14px 0 -1px currentColor,-5px 14px 0 -1px currentColor}
+.ic-moon::before{left:2px;top:2px;width:16px;height:16px;border-radius:50%;box-shadow:inset -5px -2px 0 0 currentColor}
+.ic-palette::before{left:2px;top:2px;width:16px;height:16px;border:2px solid currentColor;border-radius:50% 50% 50% 3px}
+.ic-palette::after{left:7px;top:6px;width:3px;height:3px;border-radius:50%;background:currentColor;box-shadow:5px 1px 0 currentColor,6px 6px 0 currentColor,0 7px 0 currentColor}
+.ic-key::before{left:2px;top:7px;width:8px;height:8px;border:2px solid currentColor;border-radius:50%}
+.ic-key::after{left:9px;top:9px;width:10px;height:2px;border-radius:2px;background:currentColor;box-shadow:6px 3px 0 -1px currentColor}
+.ic-shield::before{left:3px;top:2px;width:14px;height:16px;background:currentColor;clip-path:polygon(50% 0,100% 18%,100% 60%,50% 100%,0 60%,0 18%);opacity:.28}
+.ic-shield::after{left:5px;top:5px;width:10px;height:11px;border:2px solid currentColor;clip-path:polygon(50% 0,100% 18%,100% 65%,50% 100%,0 65%,0 18%)}
+.ic-list::before{left:7px;top:4px;width:11px;height:2px;border-radius:2px;background:currentColor;box-shadow:0 6px 0 currentColor,0 12px 0 currentColor}
+.ic-list::after{left:2px;top:3px;width:3px;height:3px;border-radius:50%;background:currentColor;box-shadow:0 6px 0 currentColor,0 12px 0 currentColor}
+.ic-grid::before{left:3px;top:3px;width:6px;height:6px;border-radius:2px;background:currentColor;box-shadow:8px 0 0 currentColor,0 8px 0 currentColor,8px 8px 0 currentColor}
+.ic-download::before{left:9px;top:2px;width:2px;height:10px;border-radius:2px;background:currentColor}
+.ic-download::after{left:5px;top:8px;width:10px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);box-shadow:-1px 13px 0 -5px currentColor}
+.ic-refresh::before{left:3px;top:3px;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;transform:rotate(-35deg)}
+.ic-refresh::after{left:13px;top:1px;width:6px;height:6px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.ic-play::before{left:5px;top:2px;width:13px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.ic-eye::before{left:1px;top:6px;width:18px;height:9px;border:2px solid currentColor;border-radius:50%}
+.ic-eye::after{left:8px;top:8px;width:4px;height:4px;border-radius:50%;background:currentColor}
+.ic-link::before{left:2px;top:7px;width:10px;height:6px;border:2px solid currentColor;border-radius:6px;transform:rotate(-40deg)}
+.ic-link::after{left:8px;top:7px;width:10px;height:6px;border:2px solid currentColor;border-radius:6px;transform:rotate(-40deg)}
+.ic-clock::before{left:2px;top:2px;width:16px;height:16px;border:2px solid currentColor;border-radius:50%}
+.ic-clock::after{left:9px;top:5px;width:2px;height:6px;border-radius:2px;background:currentColor;box-shadow:0 0 0 0 currentColor,4px 5px 0 -1px currentColor}
+.ic-info::before{left:2px;top:2px;width:16px;height:16px;border:2px solid currentColor;border-radius:50%}
+.ic-info::after{left:9px;top:6px;width:2px;height:7px;border-radius:2px;background:currentColor;box-shadow:0 -4px 0 -1px currentColor}
+.ic-doc::before{left:4px;top:2px;width:12px;height:16px;border:2px solid currentColor;border-radius:2px}
+.ic-doc::after{left:7px;top:6px;width:6px;height:2px;border-radius:2px;background:currentColor;box-shadow:0 4px 0 currentColor,0 8px 0 currentColor}
+.ic-robot::before{left:2px;top:5px;width:16px;height:12px;border:2px solid currentColor;border-radius:4px}
+.ic-robot::after{left:6px;top:9px;width:3px;height:3px;border-radius:50%;background:currentColor;box-shadow:5px 0 0 currentColor,0 -4px 0 -1px currentColor}
+
+/* ============ 骨架 ============ */
+.app{display:flex;height:100%;width:100%;position:relative;overflow:hidden}
+#sidebar{width:var(--side-w);flex:0 0 var(--side-w);height:100%;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:30;transition:transform .22s var(--ease)}
+.brand{height:64px;flex:0 0 64px;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--line2)}
+.brand-mark{width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:linear-gradient(135deg,var(--ac),var(--ac2));position:relative}
+.brand-mark::before{content:'';position:absolute;left:9px;top:9px;width:14px;height:14px;background:#fff;clip-path:polygon(50% 0,60% 38%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 38%)}
+.brand-txt{font-size:16px;font-weight:650;letter-spacing:.5px}
+.brand-ver{font-size:10px;color:var(--fg3);margin-left:auto;letter-spacing:.5px}
+.side-scroll{flex:1;overflow-y:auto;padding:14px 10px 10px}
+.side-label{font-size:11px;color:var(--fg3);letter-spacing:1.2px;padding:12px 12px 6px;font-weight:600}
+.nav-item{display:flex;align-items:center;gap:12px;width:100%;height:44px;padding:0 12px;border:none;background:transparent;color:var(--fg2);border-radius:12px;font-size:13.5px;text-align:left;transition:background .14s var(--ease),color .14s var(--ease),transform .1s var(--ease);position:relative}
+.nav-item .ic{color:var(--fg3);transition:color .14s var(--ease)}
+.nav-item:hover{background:var(--card2);color:var(--fg)}
+.nav-item:active{transform:scale(.975)}
+.nav-item.on{background:var(--ac-soft);color:var(--fg);font-weight:600}
+.nav-item.on .ic{color:var(--ac)}
+.nav-item.on::before{content:'';position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--ac)}
+.nav-item .badge{margin-left:auto;font-size:10.5px;padding:2px 8px;border-radius:999px;background:var(--card2);color:var(--fg3);font-weight:600;letter-spacing:.3px}
+.nav-item.on .badge{background:var(--ac);color:#fff}
+.side-new{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 20px);height:44px;margin:2px 10px 8px;border:none;border-radius:13px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-size:14px;font-weight:600;transition:transform .12s var(--ease),filter .14s var(--ease)}
+.side-new:hover{filter:brightness(1.08)}
+.side-new:active{transform:scale(.97)}
+.side-new .ic{color:#fff}
+.hist-item{display:flex;align-items:center;gap:9px;height:38px;padding:0 10px;border-radius:10px;color:var(--fg2);font-size:12.5px;cursor:pointer;transition:background .14s var(--ease)}
+.hist-item:hover{background:var(--card2);color:var(--fg)}
+.hist-item.on{background:var(--ac-soft);color:var(--fg)}
+.hist-item span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist-item .ic{width:16px;height:16px;flex:0 0 16px;opacity:.5}
+.hist-del{width:24px;height:24px;flex:0 0 24px;border:none;background:transparent;border-radius:8px;color:var(--fg3);display:none;align-items:center;justify-content:center}
+.hist-item:hover .hist-del{display:flex}
+.hist-del:hover{background:var(--line);color:var(--danger)}
+.hist-del .ic{width:13px;height:13px;flex:0 0 13px;opacity:1}
+.side-foot{flex:0 0 auto;padding:10px;border-top:1px solid var(--line2)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:25;opacity:0;pointer-events:none;transition:opacity .22s var(--ease)}
+.scrim.show{opacity:1;pointer-events:auto}
+
+.main{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;position:relative}
+.topbar{height:58px;flex:0 0 58px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--bg);z-index:10}
+.icon-btn{width:38px;height:38px;flex:0 0 38px;border:none;border-radius:11px;background:transparent;color:var(--fg2);display:flex;align-items:center;justify-content:center;transition:background .14s var(--ease),color .14s var(--ease),transform .1s var(--ease)}
+.icon-btn:hover{background:var(--card2);color:var(--fg)}
+.icon-btn:active{transform:scale(.9)}
+.icon-btn.filled{background:var(--ac-soft);color:var(--ac)}
+.top-title{flex:1;min-width:0;font-size:16px;font-weight:650;letter-spacing:.3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-sub{font-size:11px;color:var(--fg3);margin-left:9px;font-weight:400}
+#btnMenu{display:none}
+.views{flex:1;min-height:0;position:relative}
+.view{display:none;position:absolute;inset:0;flex-direction:column;overflow:hidden}
+.view.on{display:flex;animation:vin .2s var(--ease)}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ============ 聊天 ============ */
+#chat{flex:1;overflow-y:auto;padding:22px 18px 18px;display:flex;flex-direction:column;justify-content:flex-start;gap:0;scroll-behavior:smooth}
+.welcome{margin:auto;text-align:center;padding:20px;max-width:460px}
+.welcome .w-mark{width:60px;height:60px;margin:0 auto 18px;border-radius:20px;background:linear-gradient(135deg,var(--ac),var(--ac2));position:relative}
+.welcome .w-mark::before{content:'';position:absolute;left:16px;top:16px;width:28px;height:28px;background:#fff;clip-path:polygon(50% 0,60% 38%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 38%)}
+.welcome h1{font-size:25px;font-weight:600;margin:0 0 8px;letter-spacing:.5px}
+.welcome p{font-size:13px;color:var(--fg2);line-height:1.8;margin:0 0 22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--fg2);padding:9px 14px;border-radius:999px;font-size:12.5px;transition:all .14s var(--ease)}
+.chip:hover{border-color:var(--ac);color:var(--fg);background:var(--ac-soft)}
+.chip:active{transform:scale(.96)}
+.msg{display:flex;flex:0 0 auto;flex-direction:column;gap:5px;max-width:min(760px,88%);margin:0 0 16px;animation:vin .2s var(--ease)}
+.msg.user{align-self:flex-end;align-items:flex-end}
+.msg.ai{align-self:flex-start;align-items:flex-start}
+.bubble{padding:12px 16px;border-radius:var(--r-l);font-size:var(--fs);line-height:1.72;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.user .bubble{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-bottom-right-radius:6px}
+.msg.ai .bubble{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.msg-img{max-width:min(320px,80vw);max-height:260px;border-radius:12px;display:block;margin:8px 0;border:1px solid var(--line)}
+.msg-time{font-size:10.5px;color:var(--fg3);padding:0 4px}
+.tools{display:flex;gap:4px;opacity:0;transition:opacity .14s var(--ease)}
+.msg:hover .tools{opacity:1}
+.tools button{width:28px;height:28px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--fg3);display:flex;align-items:center;justify-content:center;transition:all .14s var(--ease)}
+.tools button:hover{color:var(--ac);border-color:var(--ac);background:var(--ac-soft)}
+.tools button .ic{width:14px;height:14px;flex:0 0 14px}
+.msg.pending .tools{display:none}
+.msg.pending .bubble{min-width:56px}
+.typing-dots{display:inline-flex;gap:5px;align-items:center;height:18px}
+.typing-dots i{width:6px;height:6px;border-radius:50%;background:var(--ac);animation:td 1.1s infinite ease-in-out}
+.typing-dots i:nth-child(2){animation-delay:.16s}.typing-dots i:nth-child(3){animation-delay:.32s}
+@keyframes td{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+
+.composer{flex:0 0 auto;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.composer-in{max-width:860px;margin:0 auto}
+.attach{display:none;align-items:center;gap:10px;padding:8px 10px;margin-bottom:8px;border:1px solid var(--line);background:var(--card);border-radius:12px}
+.attach.show{display:flex}
+.attach img{width:40px;height:40px;object-fit:cover;border-radius:8px}
+.attach span{flex:1;font-size:12px;color:var(--fg2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attach button{border:none;background:transparent;color:var(--fg3);width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:8px}
+.attach button:hover{background:var(--card2);color:var(--fg)}
+.cbox{display:flex;align-items:center;gap:4px;padding:6px 7px;background:var(--input);border:1px solid var(--line);border-radius:var(--r-xl);transition:border-color .16s var(--ease),box-shadow .16s var(--ease)}
+.cbox:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-soft)}
+.cbox textarea{flex:1 1 0;min-width:0;min-height:26px;max-height:140px;resize:none;border:none;background:transparent;outline:none;padding:8px 4px;line-height:1.55;font-size:var(--fs);overflow:hidden}
+.cbox .icon-btn{border-radius:50%;flex:0 0 38px}
+.send-btn{width:40px;height:40px;flex:0 0 40px;border:none;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .12s var(--ease),filter .14s var(--ease),background .14s var(--ease)}
+.send-btn:hover{filter:brightness(1.08)}
+.send-btn:active{transform:scale(.9)}
+.send-btn .ic{width:18px;height:18px;flex:0 0 18px;color:#fff}
+.send-btn.stopping{background:var(--card2);border:1px solid var(--line);color:var(--fg)}
+.send-btn.stopping .ic{width:14px;height:14px;flex:0 0 14px;color:var(--fg)}
+.hint{text-align:center;font-size:10.5px;color:var(--fg3);margin-top:8px;letter-spacing:.2px}
+
+/* ============ 通用内容视图 ============ */
+.scroll{flex:1;overflow-y:auto;padding:22px 18px 40px}
+.wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.wrap.narrow{max-width:620px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:20px}
+.card-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.card-h .ic{color:var(--ac)}
+.card-h h2{font-size:15px;font-weight:650;margin:0;letter-spacing:.2px}
+.card-h p{font-size:11.5px;color:var(--fg3);margin:2px 0 0}
+.card-h .sp{margin-left:auto}
+.key-card{border-color:var(--ac);background:linear-gradient(135deg,var(--ac-soft),transparent 62%),var(--card)}
+.key-card b{color:var(--ac);font-weight:700}
+.page-head{display:flex;align-items:center;gap:12px;margin-bottom:2px}
+.page-head .big-ic{width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:var(--ac-soft);color:var(--ac);display:flex;align-items:center;justify-content:center}
+.page-head .big-ic .ic{width:24px;height:24px;flex:0 0 24px}
+.page-head h1{font-size:20px;font-weight:650;margin:0;letter-spacing:.3px}
+.page-head p{font-size:12px;color:var(--fg2);margin:3px 0 0;line-height:1.6}
+label.fld{display:block;font-size:12px;color:var(--fg2);margin:0 0 7px;font-weight:500;letter-spacing:.2px}
+.inp,textarea.inp,select.inp{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--input);outline:none;font-size:14px;transition:border-color .16s var(--ease),box-shadow .16s var(--ease)}
+.inp:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-soft)}
+textarea.inp{resize:vertical;line-height:1.7;min-height:96px}
+select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--fg3) 50%),linear-gradient(135deg,var(--fg3) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+.fld-row{display:flex;gap:12px;flex-wrap:wrap}
+.fld-row>div{flex:1;min-width:160px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--line);border-radius:13px;background:var(--card2);color:var(--fg);font-size:13.5px;font-weight:600;transition:transform .12s var(--ease),filter .14s var(--ease),background .14s var(--ease)}
+.btn:hover{background:var(--card);border-color:var(--ac)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{color:var(--danger);border-color:rgba(255,93,87,.3);background:transparent}
+.btn.danger:hover{background:rgba(255,93,87,.1);border-color:var(--danger)}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn .ic{width:17px;height:17px;flex:0 0 17px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:76px;padding:10px 8px;border:1px solid var(--line);border-radius:11px;background:var(--input);color:var(--fg2);font-size:12.5px;transition:all .14s var(--ease)}
+.seg button:hover{color:var(--fg)}
+.seg button.on{background:var(--ac-soft);border-color:var(--ac);color:var(--fg);font-weight:600}
+.out{background:var(--input);border:1px solid var(--line);border-radius:var(--r-m);padding:16px;font-size:14px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;min-height:120px}
+.out:empty::before{content:attr(data-ph);color:var(--fg3);font-size:12.5px}
+.tip{font-size:11.5px;color:var(--fg3);line-height:1.8}
+.kv{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--fg2);padding:7px 0}
+.kv b{color:var(--fg);font-weight:600}
+.divider{height:1px;background:var(--line);margin:14px 0}
+.pill-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--ac-soft);color:var(--ac);font-size:11.5px;font-weight:600}
+
+/* 设置：原生安卓偏好式列表 */
+.set-group{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;margin-bottom:14px}
+.set-group-h{display:flex;align-items:center;gap:10px;padding:14px 18px 10px;color:var(--ac);font-size:11.5px;font-weight:700;letter-spacing:1px}
+.set-group-h .ic{width:16px;height:16px;flex:0 0 16px}
+.set-row{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line2);min-height:60px}
+.set-row .ric{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:var(--card2);color:var(--fg2);display:flex;align-items:center;justify-content:center}
+.set-row .ric .ic{width:17px;height:17px;flex:0 0 17px}
+.set-row .txt{flex:1;min-width:0}
+.set-row .txt b{display:block;font-size:13.5px;font-weight:600;margin-bottom:3px}
+.set-row .txt small{display:block;font-size:11.5px;color:var(--fg3);line-height:1.5}
+.set-row .ctl{flex:0 0 auto;width:min(230px,44%);display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.set-row .ctl .inp{padding:9px 11px;font-size:12.5px}
+.set-row.col{display:block}
+.set-row.col .ctl{width:100%;margin-top:10px;justify-content:stretch;flex-wrap:wrap}
+.set-row.col .ctl .inp{flex:1;min-width:150px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:var(--line);outline:none;accent-color:var(--ac)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ac);border:3px solid var(--card);box-shadow:0 0 0 1px var(--ac);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--ac);border:3px solid var(--card);cursor:pointer}
+.range-val{min-width:52px;text-align:right;font-size:12px;color:var(--ac);font-weight:600;font-variant-numeric:tabular-nums}
+.switch{width:44px;height:26px;flex:0 0 44px;border:none;border-radius:999px;background:var(--card2);border:1px solid var(--line);position:relative;transition:background .16s var(--ease);padding:0}
+.switch::after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--fg3);transition:transform .18s var(--ease),background .18s var(--ease)}
+.switch.on{background:var(--ac);border-color:var(--ac)}
+.switch.on::after{transform:translateX(18px);background:#fff}
+.swatches{display:flex;gap:9px;flex-wrap:wrap}
+.sw{width:28px;height:28px;border-radius:9px;border:2px solid transparent;cursor:pointer;transition:transform .14s var(--ease)}
+.sw:hover{transform:scale(1.12)}
+.sw.on{border-color:var(--fg);box-shadow:0 0 0 2px var(--card) inset}
+
+/* 人格广场 */
+.persona-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.persona-tools .inp{flex:1;min-width:180px}
+.cats{display:flex;gap:7px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg2);font-size:12.5px;white-space:nowrap;transition:all .14s var(--ease)}
+.cat:hover{color:var(--fg)}
+.cat.on{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;color:#fff;font-weight:600}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:14px;cursor:pointer;transition:transform .16s var(--ease),border-color .16s var(--ease),background .16s var(--ease);position:relative;overflow:hidden}
+.pcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--pc,var(--ac))}
+.pcard:hover{transform:translateY(-3px);border-color:var(--pc,var(--ac));background:var(--card2)}
+.pcard:active{transform:scale(.98)}
+.pcard .pico{width:34px;height:34px;border-radius:10px;background:var(--pc,var(--ac));display:flex;align-items:center;justify-content:center;color:#fff;margin-bottom:10px;opacity:.9}
+.pcard .pico .ic{width:18px;height:18px;flex:0 0 18px;color:#fff}
+.pcard b{display:block;font-size:13px;font-weight:600;margin-bottom:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcard small{display:block;font-size:11px;color:var(--fg3);line-height:1.55;height:34px;overflow:hidden}
+.load-more{align-self:center}
+
+/* 通话 / 录音 */
+.call-stage{display:flex;flex-direction:column;align-items:center;gap:18px;padding:34px 20px}
+.call-orb{width:132px;height:132px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 18px 50px -18px var(--ac)}
+.call-orb .ic{width:44px;height:44px;flex:0 0 44px;color:#fff}
+.call-orb::after{content:'';position:absolute;inset:-14px;border:2px solid var(--ac);border-radius:50%;opacity:0}
+.call-orb.live::after{animation:ring 1.8s var(--ease) infinite}
+@keyframes ring{0%{opacity:.5;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
+.wave-bars{display:flex;align-items:center;gap:4px;height:44px}
+.wave-bars i{width:4px;height:8px;border-radius:4px;background:var(--ac);opacity:.35;transition:height .09s linear,opacity .09s linear}
+.wave-bars.on i{opacity:1}
+.call-status{font-size:14px;font-weight:600}
+.call-log{width:100%;max-width:620px;display:flex;flex-direction:column;gap:10px}
+.call-line{padding:12px 14px;border-radius:var(--r-m);background:var(--card);border:1px solid var(--line);font-size:13.5px;line-height:1.7;white-space:pre-wrap}
+.call-line.me{background:var(--ac-soft);border-color:transparent}
+.big-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.round{width:60px;height:60px;border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));transition:transform .12s var(--ease),filter .14s var(--ease)}
+.round:hover{filter:brightness(1.08)}
+.round:active{transform:scale(.92)}
+.round.hang{background:linear-gradient(135deg,#ff6b63,#d93b34)}
+.round .ic{width:24px;height:24px;flex:0 0 24px;color:#fff}
+.rec-time{font-size:38px;font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:2px;text-align:center;margin:4px 0}
+.rec-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-m)}
+.rec-item .t{flex:1;min-width:0}
+.rec-item .t b{display:block;font-size:13px;font-weight:600}
+.rec-item .t small{font-size:11px;color:var(--fg3)}
+.rec-item audio{height:34px;max-width:190px}
+
+/* 拍照 */
+.snap-box{width:100%;min-height:220px;border:2px dashed var(--line);border-radius:var(--r-l);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--card);color:var(--fg3);font-size:13px;overflow:hidden;position:relative}
+.snap-box img{width:100%;max-height:420px;object-fit:contain;display:none}
+.snap-box.has img{display:block}
+.snap-box .ic{width:40px;height:40px;flex:0 0 40px;color:var(--ac);opacity:.7}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs img{width:58px;height:58px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:pointer}
+
+/* 生图结果 */
+.gen-result{width:100%;border-radius:var(--r-m);border:1px solid var(--line);display:none;cursor:zoom-in}
+.gen-result.show{display:block;animation:vin .25s var(--ease)}
+
+/* 弹窗 / 提示 */
+.modal{display:none;position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.62);align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex;animation:vin .18s var(--ease)}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);width:100%;max-width:440px;padding:22px;max-height:88vh;overflow-y:auto}
+.sheet h3{font-size:17px;margin:0 0 8px;font-weight:650}
+.sheet p{font-size:13px;color:var(--fg2);line-height:1.8;margin:0 0 18px}
+#imgBig{width:100%;max-height:80vh;object-fit:contain;border-radius:12px}
+#toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:99;background:var(--card);border:1px solid var(--line);color:var(--fg);padding:12px 18px;border-radius:14px;font-size:13px;max-width:86vw;box-shadow:0 12px 36px -12px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:all .22s var(--ease);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid var(--line);border-top-color:var(--ac);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+@media (max-width:900px){
+  #sidebar{position:fixed;left:0;top:0;bottom:0;transform:translateX(-100%);box-shadow:12px 0 40px -12px rgba(0,0,0,.5)}
+  #sidebar.open{transform:none}
+  #btnMenu{display:flex}
+  .msg{max-width:94%}
+  .set-row .ctl{width:min(190px,50%)}
+  .pgrid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}
+}
+@media (max-width:420px){
+  .scroll{padding:16px 12px 32px}
+  #chat{padding:16px 12px 8px}
+  .composer{padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+  .card{padding:16px}
+  .set-row{padding:13px 14px;gap:10px}
+  .set-row .ctl{width:52%}
+  .welcome h1{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ 侧边栏（原开始菜单改造） ============ -->
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div class="brand-txt">小展智能</div>
+      <div class="brand-ver">SIDEBAR</div>
+    </div>
+    <button class="side-new" id="btnNew"><i class="ic ic-plus"></i>新建对话</button>
+    <div class="side-scroll">
+      <div class="side-label">对话</div>
+      <button class="nav-item on" data-view="chat"><i class="ic ic-chat"></i>智能对话</button>
+      <button class="nav-item" data-view="image"><i class="ic ic-image"></i>智能生图</button>
+      <button class="nav-item" data-view="persona"><i class="ic ic-robot"></i>人格广场<span class="badge" id="sidePersonaCount">1600</span></button>
+
+      <div class="side-label">语音</div>
+      <button class="nav-item" data-view="call"><i class="ic ic-call"></i>语音通话</button>
+      <button class="nav-item" data-view="record"><i class="ic ic-record"></i>会议录音</button>
+
+      <div class="side-label">学习助手</div>
+      <button class="nav-item" data-view="essay"><i class="ic ic-pen"></i>速写作文</button>
+      <button class="nav-item" data-view="grade"><i class="ic ic-check"></i>一键批改作业</button>
+      <button class="nav-item" data-view="snap"><i class="ic ic-camera"></i>拍照解答作业</button>
+
+      <div class="side-label">最近对话</div>
+      <div id="historyList"></div>
+    </div>
+    <div class="side-foot">
+      <button class="nav-item" data-view="settings"><i class="ic ic-settings"></i>设置</button>
+      <button class="nav-item" id="btnThemeSide"><i class="ic ic-moon"></i><span id="themeSideLabel">切换浅色</span></button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <!-- ============ 主区 ============ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="btnMenu" aria-label="菜单"><i class="ic ic-menu"></i></button>
+      <div class="top-title" id="viewTitle">智能对话<span class="top-sub" id="topSub">新对话</span></div>
+      <button class="icon-btn" id="btnNewTop" aria-label="新建对话"><i class="ic ic-plus"></i></button>
+      <button class="icon-btn" id="btnTheme" aria-label="切换主题"><i class="ic ic-moon"></i></button>
+    </header>
+
+    <div class="views">
+
+      <!-- 聊天 -->
+      <section class="view on" id="v-chat">
+        <div id="chat">
+          <div class="welcome" id="welcome">
+            <div class="w-mark"></div>
+            <h1>有什么可以帮你？</h1>
+            <p>提问、写作、解题、看图分析，或直接开始一段语音通话。<br>所有对话只保存在这台设备上。</p>
+            <div class="chips">
+              <button class="chip" data-q="帮我梳理一下这周的工作重点">梳理工作重点</button>
+              <button class="chip" data-q="用通俗的话解释一下什么是大语言模型">解释一个概念</button>
+              <button class="chip" data-q="给我一份 30 分钟的高效复习计划">制定计划</button>
+              <button class="chip" data-q="帮我把这段话润色得更简洁">润色文字</button>
+            </div>
+          </div>
+        </div>
+        <div class="composer">
+          <div class="composer-in">
+            <div class="attach" id="imgPreview">
+              <img id="imgThumb" alt="附加图片">
+              <span id="imgInfo">图片已就绪</span>
+              <button id="imgClear" aria-label="移除图片"><i class="ic ic-close"></i></button>
+            </div>
+            <div class="cbox">
+              <button class="icon-btn" id="btnAttach" aria-label="附加图片"><i class="ic ic-image"></i></button>
+              <textarea id="textInput" rows="1" placeholder="输入消息…"></textarea>
+              <button class="icon-btn" id="btnMic" aria-label="语音输入"><i class="ic ic-mic"></i></button>
+              <button class="send-btn" id="btnSend" aria-label="发送"><i class="ic ic-send"></i></button>
+            </div>
+            <div class="hint" id="charHint">秒出全文 · 回车发送</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 智能生图 -->
+      <section class="view" id="v-image">
+        <div class="scroll"><div class="wrap narrow">
+          <div class="page-head"><div class="big-ic"><i class="ic ic-image"></i></div><div><h1>智能生图</h1><p>Agnes Image 2.0 Flash · 与聊天共用同一个 API 密钥</p></div></div>
+          <div class="card">
+            <label class="fld">画面描述</label>
+            <textarea class="inp" id="genPrompt" rows="3" placeholder="例如：雨后的城市街道，霓虹倒映在积水里，电影感，柔和光线"></textarea>
+            <div class="divider"></div>
+            <label class="fld">画幅（Agnes 原生尺寸）</label>
+            <div class="seg" id="genRatio"><button class="on" data-v="1:1">1:1 · 1024×1024</button><button data-v="4:3">4:3 · 1024×768</button><button data-v="3:4">3:4 · 768×1024</button><button data-v="16:9">16:9 · 1312×736</button></div>
+            <div class="divider"></div>
+            <label class="fld">风格（自动写进提示词）</label>
+            <div class="seg" id="genStyle"><button class="on" data-v="通用">通用</button><button data-v="写实">写实</button><button data-v="动漫">动漫</button><button data-v="三维">三维</button></div>
+            <div class="btn-row" style="margin-top:16px"><button class="btn primary" id="btnGen"><i class="ic ic-spark"></i>生成图片</button><button class="btn" id="btnGenDownload"><i class="ic ic-download"></i>保存图片</button></div>
+            <div class="tip" id="genStatus" style="margin-top:10px">Agnes Image 2.0 Flash · 密钥填在文件顶部 AGNES_API_KEY</div>
+          </div>
+          <img class="gen-result" id="genResult" alt="生成结果">
+        </div></div>
+      </section>
+
+      <!-- 语音通话 -->
+      <section class="view" id="v-call">
+        <div class="scroll"><div class="wrap narrow">
+          <div class="page-head"><div class="big-ic"><i class="ic ic-call"></i></div><div><h1>语音通话</h1><p>按住说话，识别后直接送出，回复可自动朗读</p></div></div>
+          <div class="card">
+            <div class="call-stage">
+              <div class="call-orb" id="callOrb"><i class="ic ic-mic"></i></div>
+              <div class="wave-bars" id="callWave"></div>
+              <div class="call-status" id="callStatus">点击下方按钮开始通话</div>
+              <div class="big-actions">
+                <button class="round" id="btnCallStart" aria-label="开始通话"><i class="ic ic-mic"></i></button>
+                <button class="round hang" id="btnCallHang" aria-label="挂断"><i class="ic ic-close"></i></button>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="fld-row" style="align-items:flex-end">
+              <div style="flex:1"><label class="fld">也可以用文字说话</label><input class="inp" id="callText" placeholder="输入内容后发送"></div>
+              <button class="btn primary" id="btnCallText"><i class="ic ic-send"></i>发送</button>
+            </div>
+            <div class="call-log" id="callLog" style="margin-top:16px"></div>
+          </div>
+          <div class="tip">语音识别依赖浏览器支持（Chrome / Edge 效果最好）。未配置密钥时会给出本地演示回复。</div>
+        </div></div>
+      </section>
+
+      <!-- 会议录音 -->
+      <section class="view" id="v-record">
+        <div class="scroll"><div class="wrap narrow">
+          <div class="page-head"><div class="big-ic"><i class="ic ic-record"></i></div><div><h1>会议录音</h1><p>真实录音、实时波形、可回放下载，并支持生成会议纪要</p></div></div>
+          <div class="card">
+            <div class="rec-time" id="recTime">00:00</div>
+            <div class="wave-bars on" id="recWave" style="justify-content:center;height:56px"></div>
+            <div class="btn-row" style="justify-content:center;margin-top:10px">
+              <button class="btn primary" id="btnRecStart"><i class="ic ic-record"></i>开始录音</button>
+              <button class="btn" id="btnRecStop"><i class="ic ic-stop"></i>停止并保存</button>
+            </div>
+            <div class="divider"></div>
+            <div class="set-row col" style="padding:0;border:0">
+              <div class="txt"><b>实时转写</b><small>录音时同步把语音转成文字，用于生成纪要</small></div>
+              <div class="ctl"><button class="switch" id="recTranscribe" aria-label="实时转写开关"></button></div>
+            </div>
+            <div class="tip" id="recStatus" style="margin-top:10px">麦克风权限仅用于本机录音，文件不会上传</div>
+          </div>
+          <div class="card">
+            <div class="card-h"><i class="ic ic-list"></i><h2>录音记录</h2><span class="sp"></span><span class="pill-tag" id="recCount">0 条</span></div>
+            <div id="recList" style="display:flex;flex-direction:column;gap:10px"></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><i class="ic ic-doc"></i><h2>会议纪要</h2></div>
+            <textarea class="inp" id="recText" rows="4" placeholder="转写内容会出现在这里，也可直接粘贴会议记录"></textarea>
+            <div class="btn-row" style="margin-top:12px"><button class="btn primary" id="btnRecSummary"><i class="ic ic-spark"></i>生成纪要</button><button class="btn" id="btnRecCopy"><i class="ic ic-copy"></i>复制转写</button></div>
+            <div class="out" id="recSummary" data-ph="纪要会显示在这里" style="margin-top:12px"></div>
+          </div>
+        </div></div>
+      </section>
+
+      <!-- 速写作文 -->
+      <section class="view" id="v-essay">
+        <div class="scroll"><div class="wrap">
+          <div class="page-head"><div class="big-ic"><i class="ic ic-pen"></i></div><div><h1>速写作文</h1><p>给题目与要求，一次生成完整全文，不逐字蹦</p></div></div>
+          <div class="card">
+            <label class="fld">作文题目</label>
+            <input class="inp" id="essayTopic" placeholder="例如：那一刻，我长大了">
+            <div class="divider"></div>
+            <label class="fld">文体</label>
+            <div class="seg" id="essayType"><button class="on" data-v="记叙文">记叙文</button><button data-v="议论文">议论文</button><button data-v="说明文">说明文</button><button data-v="散文">散文</button><button data-v="应用文">应用文</button></div>
+            <div class="divider"></div>
+            <label class="fld">篇幅</label>
+            <div class="seg" id="essayLen"><button data-v="300">300 字</button><button class="on" data-v="600">600 字</button><button data-v="800">800 字</button><button data-v="1000">1000 字</button></div>
+            <div class="divider"></div>
+            <label class="fld">补充要求（可选）</label>
+            <textarea class="inp" id="essayPoints" rows="2" placeholder="例如：写校园里的一件小事，结尾要点题，语言朴实"></textarea>
+            <div class="btn-row" style="margin-top:16px"><button class="btn primary" id="btnEssay"><i class="ic ic-spark"></i>生成全文</button><button class="btn" id="btnEssayCopy"><i class="ic ic-copy"></i>复制</button><button class="btn" id="btnEssayDownload"><i class="ic ic-download"></i>导出文档</button><button class="btn ghost" id="btnEssayChat">存入对话</button></div>
+          </div>
+          <div class="out" id="essayOut" data-ph="完整作文会一次性显示在这里"></div>
+        </div></div>
+      </section>
+
+      <!-- 一键批改作业 -->
+      <section class="view" id="v-grade">
+        <div class="scroll"><div class="wrap">
+          <div class="page-head"><div class="big-ic"><i class="ic ic-check"></i></div><div><h1>一键批改作业</h1><p>粘贴学生作答，给出评分、问题清单与修改建议</p></div></div>
+          <div class="fld-row">
+            <div class="card" style="flex:1;min-width:260px">
+              <div class="card-h"><i class="ic ic-doc"></i><h2>学生作答</h2></div>
+              <textarea class="inp" id="gradeWork" rows="9" placeholder="把学生写的作文或答案粘贴到这里"></textarea>
+            </div>
+            <div class="card" style="flex:1;min-width:260px">
+              <div class="card-h"><i class="ic ic-book"></i><h2>参考答案 / 评分标准</h2></div>
+              <textarea class="inp" id="gradeRef" rows="9" placeholder="可选。填写参考答案、评分要点或字数要求"></textarea>
+            </div>
+          </div>
+          <div class="btn-row"><button class="btn primary" id="btnGrade"><i class="ic ic-spark"></i>开始批改</button><button class="btn" id="btnGradeCopy"><i class="ic ic-copy"></i>复制批语</button><button class="btn ghost" id="btnGradeDemo">填入示例</button></div>
+          <div class="out" id="gradeOut" data-ph="批改结果会一次性显示在这里"></div>
+        </div></div>
+      </section>
+
+      <!-- 拍照解答作业 -->
+      <section class="view" id="v-snap">
+        <div class="scroll"><div class="wrap narrow">
+          <div class="page-head"><div class="big-ic"><i class="ic ic-camera"></i></div><div><h1>拍照解答作业</h1><p>拍下题目，直接问，或把照片带进对话继续追问</p></div></div>
+          <div class="card">
+            <div class="snap-box" id="snapBox"><i class="ic ic-camera"></i><span id="snapHint">还没有照片，拍一张题目吧</span><img id="snapImg" alt="题目照片"></div>
+            <div class="btn-row" style="margin-top:14px"><button class="btn primary" id="btnSnapCam"><i class="ic ic-camera"></i>拍照</button><button class="btn" id="btnSnapFile"><i class="ic ic-image"></i>从相册选择</button></div>
+            <div class="divider"></div>
+            <label class="fld">想问什么（可选）</label>
+            <input class="inp" id="snapQ" placeholder="例如：这道题怎么做？请分步骤讲解">
+            <div class="btn-row" style="margin-top:12px"><button class="btn primary" id="btnSnapAsk"><i class="ic ic-spark"></i>直接解答</button><button class="btn" id="btnSnapChat"><i class="ic ic-chat"></i>带图进对话</button></div>
+          </div>
+          <div class="card"><div class="card-h"><i class="ic ic-grid"></i><h2>最近拍过的题</h2></div><div class="thumbs" id="snapThumbs"></div><div class="tip" style="margin-top:10px">照片只保存在本机浏览器，不会自动上传</div></div>
+          <div class="out" id="snapOut" data-ph="解答会一次性显示在这里"></div>
+        </div></div>
+      </section>
+
+      <!-- 人格广场 -->
+      <section class="view" id="v-persona">
+        <div class="scroll"><div class="wrap">
+          <div class="page-head"><div class="big-ic"><i class="ic ic-robot"></i></div><div><h1>人格广场</h1><p>共 <b id="personaCount">1600</b> 个人格，点选即可切换当前对话的角色设定</p></div></div>
+          <div class="persona-tools"><input class="inp" id="personaSearch" placeholder="搜索人格名称、领域或风格…" autocomplete="off"><span class="pill-tag" id="personaShown">1600 个</span></div>
+          <div class="cats" id="personaCats"></div>
+          <div class="pgrid" id="personaGrid"></div>
+          <button class="btn load-more" id="btnMorePersona">加载更多</button>
+        </div></div>
+      </section>
+
+      <!-- 设置：扁平偏好式，参数即改即生效 -->
+      <section class="view" id="v-settings">
+        <div class="scroll"><div class="wrap narrow">
+          <div class="page-head"><div class="big-ic"><i class="ic ic-settings"></i></div><div><h1>设置</h1><p>精简后的常用项，改完点保存立刻生效</p></div></div>
+
+          <div class="card key-card">
+            <div class="card-h"><i class="ic ic-key"></i><h2>API 密钥填在哪里</h2></div>
+            <p style="font-size:13px;line-height:1.9;color:var(--fg2);margin:0 0 12px">
+              打开这个 .html 文件，按 <b>Ctrl + F</b> 搜索 <b>AGNES_API_KEY</b>，把那一行引号中间换成你的 Agnes API Key，保存即可。<br>
+              全文件<b>只有这一处</b>需要改；聊天、生图、作文、批改、拍照解题、会议纪要会一起生效。
+            </p>
+            <div class="btn-row"><button class="btn" id="btnCopyKeyName"><i class="ic ic-copy"></i>复制搜索词</button><span class="pill-tag" id="setKeySource">未填写</span></div>
+          </div>
+
+          <div class="set-group">
+            <div class="set-group-h"><i class="ic ic-key"></i>模型与接口（Agnes 官方）</div>
+            <div class="set-row col">
+              <div class="txt"><b>API 密钥</b><small>优先读代码顶部 AGNES_API_KEY；这里可临时粘贴覆盖保存在本机的那份</small></div>
+              <div class="ctl"><input class="inp" id="setToken" type="password" placeholder="临时粘贴 API 密钥" autocomplete="off" spellcheck="false"><button class="btn" id="btnToggleToken"><i class="ic ic-eye"></i></button><button class="btn primary" id="btnSaveToken">保存</button><button class="btn ghost" id="btnClearToken">清除</button></div>
+            </div>
+            <div class="set-row col">
+              <div class="txt"><b>对话接口</b><small>POST /v1/chat/completions</small></div>
+              <div class="ctl"><input class="inp" id="setEp" placeholder="https://apihub.agnes-ai.com/v1/chat/completions"></div>
+            </div>
+            <div class="set-row col">
+              <div class="txt"><b>对话模型</b><small>agnes-2.0-flash</small></div>
+              <div class="ctl"><input class="inp" id="setModel" placeholder="agnes-2.0-flash"></div>
+            </div>
+            <div class="set-row col">
+              <div class="txt"><b>生图接口</b><small>POST /v1/images/generations · 与对话共用密钥</small></div>
+              <div class="ctl"><input class="inp" id="setImageEp" placeholder="https://apihub.agnes-ai.com/v1/images/generations"></div>
+            </div>
+            <div class="set-row col">
+              <div class="txt"><b>生图模型</b><small>agnes-image-2.0-flash</small></div>
+              <div class="ctl"><input class="inp" id="setImageModel" placeholder="agnes-image-2.0-flash"></div>
+            </div>
+          </div>
+
+          <div class="set-group">
+            <div class="set-group-h"><i class="ic ic-sliders"></i>生成参数</div>
+            <div class="set-row">
+              <div class="ric"><i class="ic ic-bolt"></i></div>
+              <div class="txt"><b>创造力</b><small>数值越高越发散，越低越严谨</small></div>
+              <div class="ctl"><input type="range" id="setTemp" min="0" max="20" step="1"><span class="range-val" id="setTempVal">0.7</span></div>
+            </div>
+            <div class="set-row">
+              <div class="ric"><i class="ic ic-doc"></i></div>
+              <div class="txt"><b>最大回复长度</b><small>单次回复的 token 上限</small></div>
+              <div class="ctl"><input type="range" id="setMaxTokens" min="256" max="4096" step="128"><span class="range-val" id="setMaxTokensVal">2048</span></div>
+            </div>
+            <div class="set-row">
+              <div class="ric"><i class="ic ic-send"></i></div>
+              <div class="txt"><b>发送键</b><small>回车直接发送，或组合键发送</small></div>
+              <div class="ctl"><select class="inp" id="setSendKey"><option value="enter">回车发送</option><option value="ctrl">Ctrl / ⌘ + 回车</option></select></div>
+            </div>
+            <div class="set-row">
+              <div class="ric"><i class="ic ic-spark"></i></div>
+              <div class="txt"><b>回复方式</b><small>已按你的要求固定，不再逐字打字</small></div>
+              <div class="ctl"><span class="pill-tag">秒出全文</span></div>
+            </div>
+          </div>
+
+          <div class="set-group">
+            <div class="set-group-h"><i class="ic ic-palette"></i>外观</div>
+            <div class="set-row col">
+              <div class="txt"><b>主题</b><small>切换后立即套用到整个界面</small></div>
+              <div class="ctl"><div class="seg" id="setTheme" style="width:100%"><button data-v="dark">深色</button><button data-v="light">浅色</button><button data-v="auto">跟随系统</button></div></div>
+            </div>
+            <div class="set-row col">
+              <div class="txt"><b>强调色</b><small>按钮、选中态与气泡的颜色</small></div>
+              <div class="ctl"><div class="swatches" id="setAccSw"></div></div>
+            </div>
+            <div class="set-row">
+              <div class="ric"><i class="ic ic-doc"></i></div>
+              <div class="txt"><b>正文字号</b><small>聊天与正文的文字大小</small></div>
+              <div class="ctl"><input type="range" id="setFontSize" min="13" max="19" step="0.5"><span class="range-val" id="setFontSizeVal">15</span></div>
+            </div>
+          </div>
+
+          <div class="set-group">
+            <div class="set-group-h"><i class="ic ic-mic"></i>语音</div>
+            <div class="set-row">
+              <div class="ric"><i class="ic ic-wave"></i></div>
+              <div class="txt"><b>回复后自动朗读</b><small>使用系统自带语音合成</small></div>
+              <div class="ctl"><button class="switch" id="setTTS" aria-label="自动朗读开关"></button></div>
+            </div>
+            <div class="set-row">
+              <div class="ric"><i class="ic ic-clock"></i></div>
+              <div class="txt"><b>朗读语速</b><small>1.0 为标准速度</small></div>
+              <div class="ctl"><input type="range" id="setTtsRate" min="5" max="20" step="1"><span class="range-val" id="setTtsRateVal">1.0</span></div>
+            </div>
+            <div class="set-row col">
+              <div class="txt"><b>语音音色</b><small>取决于浏览器已安装的语音包</small></div>
+              <div class="ctl"><select class="inp" id="setVoice"></select></div>
+            </div>
+          </div>
+
+          <div class="set-group">
+            <div class="set-group-h"><i class="ic ic-shield"></i>数据</div>
+            <div class="set-row">
+              <div class="ric"><i class="ic ic-download"></i></div>
+              <div class="txt"><b>导出当前对话</b><small>保存为 Markdown 文件</small></div>
+              <div class="ctl"><button class="btn" id="btnExport">导出</button></div>
+            </div>
+            <div class="set-row">
+              <div class="ric"><i class="ic ic-trash"></i></div>
+              <div class="txt"><b>清空所有对话</b><small>不可撤销，设置与密钥会保留</small></div>
+              <div class="ctl"><button class="btn danger" id="btnClearAll">清空对话</button></div>
+            </div>
+            <div class="set-row">
+              <div class="ric"><i class="ic ic-refresh"></i></div>
+              <div class="txt"><b>恢复默认设置</b><small>仅重置参数与外观，不影响对话</small></div>
+              <div class="ctl"><button class="btn" id="btnResetCfg">恢复默认</button></div>
+            </div>
+          </div>
+
+          <div class="btn-row"><button class="btn primary" id="btnSaveSettings" style="flex:1"><i class="ic ic-check"></i>保存设置并生效</button></div>
+          <div class="tip" id="setCfgInfo" style="margin-top:4px">所有参数保存在本机，保存后立即应用到界面和下一次请求</div>
+        </div></div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- 弹窗 -->
+<div class="modal" id="mImage"><img id="imgBig" alt="图片预览"></div>
+<div class="modal" id="mConfirm"><div class="sheet"><h3 id="cfTitle">确认</h3><p id="cfText"></p><div class="btn-row"><button class="btn ghost" id="cfCancel" style="flex:1">取消</button><button class="btn danger" id="cfOk" style="flex:1">确认</button></div></div></div>
+<input type="file" id="imgInput" accept="image/*" class="hidden">
+<input type="file" id="snapInput" accept="image/*" capture="environment" class="hidden">
+<input type="file" id="snapFileInput" accept="image/*" class="hidden">
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   小展智能 · 侧边栏版
+   - 无激活流程，打开即用
+   - 全部图标由 CSS 绘制，页面内不含矢量标签与表情符号
+   - 回复一次性整段输出，无打字机
+   ============================================================ */
+'use strict';
+
+/* ╔══════════════════════════════════════════════════════════════════════════╗
+   ║                                                                          ║
+   ║   【 唯 一 需 要 你 动 手 的 地 方：在 这 里 填 API 密钥 】                ║
+   ║                                                                          ║
+   ║   1. 用记事本 / VS Code 打开这个 .html 文件                                ║
+   ║   2. Ctrl + F 搜索：  AGNES_API_KEY   （定位到唯一的赋值行）                ║
+   ║   3. 把下面那一行引号中间的内容换成你的 Agnes API Key，保存即可              ║
+   ║      例：引号里改成  sk-xxxxxxxxxxxxxxxxxxxx                                ║
+   ║                                                                          ║
+   ║   填好后：聊天 / 生图 / 作文 / 批改 / 拍照解题 / 会议纪要 全部立刻可用        ║
+   ║   接口地址、模型名、画幅等其余参数都已配好，不用再改别处                      ║
+   ║   也可以在「设置 → 模型与接口」临时粘贴，但代码里填的优先                     ║
+   ║                                                                          ║
+   ║   注意：别把这个文件外发或传网盘，别人拿到文件就等于拿到你的密钥               ║
+   ╚══════════════════════════════════════════════════════════════════════════╝ */
+
+var AGNES_API_KEY = 'sk-U0e1pI57YMKwW50zpXzKFgO5VYrd1ofIEm7e7MKUYSk1CPaR';   // 只改这一行，其余全部不用动
+
+/* ---- 已配好的 Agnes 官方配置（一般不用改） ---- */
+var AGNES_BASE        = 'https://apihub.agnes-ai.com/v1';
+var AGNES_CHAT_EP     = AGNES_BASE + '/chat/completions';
+var AGNES_IMAGE_EP    = AGNES_BASE + '/images/generations';
+var AGNES_CHAT_MODEL  = 'agnes-2.0-flash';
+var AGNES_IMAGE_MODEL = 'agnes-image-2.0-flash';
+var KEY_PLACEHOLDER   = '在这里填写你的API密钥';
+var $=function(id){return document.getElementById(id);};
+function icon(n,cls){return '<i class="ic ic-'+n+(cls?' '+cls:'')+'"></i>';}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function pad(n){return (n<10?'0':'')+n;}
+function nowT(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes());}
+function jget(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function jset(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
+function pget(k,d){try{var v=localStorage.getItem('mt_'+k);return v===null?d:v;}catch(e){return d;}}
+function pset(k,v){try{localStorage.setItem('mt_'+k,v);}catch(e){}}
+
+var toastTimer=null;
+function toast(m){var t=$('toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},2200);}
+var confirmCb=null;
+function confirmBox(title,text,cb){$('cfTitle').textContent=title;$('cfText').textContent=text;confirmCb=cb;$('mConfirm').classList.add('show');}
+function closeConfirm(){$('mConfirm').classList.remove('show');confirmCb=null;}
+function copyText(t,msg){if(!t){toast('没有可复制的内容');return;}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(msg||'已复制');},function(){legacyCopy(t,msg);});}else legacyCopy(t,msg);}
+function legacyCopy(t,msg){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg||'已复制');}catch(e){toast('复制失败，请手动选择');}a.remove();}
+function download(name,text,type){var b=new Blob([text],{type:type||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1500);}
+function segGet(id){var e=$(id)&&$(id).querySelector('button.on');return e?e.dataset.v:'';}
+function segBind(id,cb){var box=$(id);if(!box)return;box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');if(cb)cb(b.dataset.v);});}
+function switchBind(id,get,set){var b=$(id);if(!b)return;b.classList.toggle('on',!!get());b.addEventListener('click',function(){b.classList.toggle('on');if(set)set(b.classList.contains('on'));});}
+
+/* ================= 配置（单一来源，参数改了立刻生效） ================= */
+var LEGACY_EP='https://api.agnesai.com/v1/chat/completions';
+var CFG_KEY='xzai_cfg_v2';
+var TOKEN_KEY='xzai_agnes_token_v1';
+var ACCENT_PAIRS=[
+  ['#6a8dff','#9b6dff','星蓝'],['#3ddc84','#12b886','青绿'],['#ff8a4c','#ff5d57','暖橙'],
+  ['#f06bb0','#9b6dff','莓粉'],['#22c1dc','#6a8dff','湖蓝'],['#f5b301','#ff8a4c','琥珀']
+];
+var DEFAULTS={
+  token:'',ep:AGNES_CHAT_EP,model:AGNES_CHAT_MODEL,
+  imageEp:AGNES_IMAGE_EP,imageModel:AGNES_IMAGE_MODEL,
+  temp:0.7,maxTokens:2048,sendKey:'enter',
+  theme:'dark',accent:'#6a8dff',accent2:'#9b6dff',fontSize:15,
+  tts:false,ttsRate:1.0,voice:''
+};
+var CFG={};
+function codeKey(){
+  var a=String(AGNES_API_KEY||'').trim();
+  return (a&&a!==KEY_PLACEHOLDER&&a.indexOf('****')<0&&a.length>=4)?a:'';
+}
+/* 密钥优先级：代码里填的 > 设置里粘贴的 */
+function apiKey(){return codeKey()||String(CFG.token||'').trim();}
+function keySource(){return codeKey()?'代码内（文件顶部 AGNES_API_KEY）':(CFG.token?'设置内（本机保存）':'未填写');}
+function loadCfg(){
+  var saved=jget(CFG_KEY,{});
+  CFG={};Object.keys(DEFAULTS).forEach(function(k){CFG[k]=saved&&saved[k]!==undefined?saved[k]:DEFAULTS[k];});
+  /* 兼容旧版本写在独立键里的密钥 */
+  if(!CFG.token){try{var old=localStorage.getItem(TOKEN_KEY);if(old)CFG.token=old;}catch(e){}}
+  /* 自动把旧地址升级为 Agnes 官方地址；用户自己改过的地址保持不动 */
+  if(!CFG.ep||CFG.ep===LEGACY_EP)CFG.ep=AGNES_CHAT_EP;
+  if(!CFG.model)CFG.model=AGNES_CHAT_MODEL;
+  if(!CFG.imageEp)CFG.imageEp=AGNES_IMAGE_EP;
+  if(!CFG.imageModel)CFG.imageModel=AGNES_IMAGE_MODEL;
+  CFG.temp=Math.max(0,Math.min(2,parseFloat(CFG.temp)||0.7));
+  CFG.maxTokens=Math.max(256,Math.min(8192,parseInt(CFG.maxTokens,10)||2048));
+  CFG.fontSize=Math.max(13,Math.min(19,parseFloat(CFG.fontSize)||15));
+  CFG.ttsRate=Math.max(.5,Math.min(2,parseFloat(CFG.ttsRate)||1));
+}
+function saveCfg(){
+  try{localStorage.setItem(CFG_KEY,JSON.stringify(CFG));}catch(e){}
+  try{if(CFG.token)localStorage.setItem(TOKEN_KEY,CFG.token);else localStorage.removeItem(TOKEN_KEY);}catch(e){}
+}
+var mqDark=null;
+function resolveTheme(){return CFG.theme==='auto'?((mqDark&&mqDark.matches)?'dark':'light'):CFG.theme;}
+function applyCfg(){
+  var t=resolveTheme();
+  document.documentElement.setAttribute('data-theme',t);
+  document.documentElement.style.setProperty('--ac',CFG.accent);
+  document.documentElement.style.setProperty('--ac2',CFG.accent2);
+  var soft=hexA(CFG.accent,.16);
+  document.documentElement.style.setProperty('--ac-soft',soft);
+  document.documentElement.style.setProperty('--fs',CFG.fontSize+'px');
+  $('themeSideLabel').textContent=t==='dark'?'切换浅色':'切换深色';
+  var bi=$('btnTheme').querySelector('.ic');if(bi)bi.className='ic ic-'+(t==='dark'?'moon':'sun');
+  var si=$('btnThemeSide').querySelector('.ic');if(si)si.className='ic ic-'+(t==='dark'?'moon':'sun');
+}
+function hexA(h,a){var c=h.replace('#','');if(c.length===3)c=c.split('').map(function(x){return x+x;}).join('');var n=parseInt(c,16);return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')';}
+function toggleTheme(){CFG.theme=resolveTheme()==='dark'?'light':'dark';saveCfg();applyCfg();toast(CFG.theme==='dark'?'已切换深色':'已切换浅色');}
+
+function cfgInfo(){
+  var src=keySource();
+  var base=(src==='未填写'?'尚未填写 API 密钥 · 打开本文件搜索 AGNES_API_KEY 填一次':'当前密钥来源：'+src)+' · 参数保存后立即生效';
+  return base+(localProtocol()?' · 本地文件打开会被浏览器拦截跨域，建议用本地静态服务':'');
+}
+function fillSettings(){
+  $('setToken').value='';$('setToken').type='password';
+  $('setToken').placeholder=CFG.token?'设置内已保存密钥 · 如需更换请重新粘贴':'临时粘贴 API 密钥（也可填在代码顶部）';
+  $('setKeySource').textContent=keySource();
+  $('setEp').value=CFG.ep;$('setModel').value=CFG.model;
+  $('setImageEp').value=CFG.imageEp;$('setImageModel').value=CFG.imageModel;
+  $('setTemp').value=Math.round(CFG.temp*10);$('setTempVal').textContent=CFG.temp.toFixed(1);
+  $('setMaxTokens').value=CFG.maxTokens;$('setMaxTokensVal').textContent=CFG.maxTokens;
+  $('setSendKey').value=CFG.sendKey;
+  var tb=$('setTheme');tb.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===CFG.theme);});
+  $('setFontSize').value=CFG.fontSize;$('setFontSizeVal').textContent=CFG.fontSize;
+  $('setTTS').classList.toggle('on',!!CFG.tts);
+  $('setTtsRate').value=Math.round(CFG.ttsRate*10);$('setTtsRateVal').textContent=CFG.ttsRate.toFixed(1);
+  var sw=$('setAccSw');sw.innerHTML=ACCENT_PAIRS.map(function(p){return '<div class="sw'+(p[0]===CFG.accent?' on':'')+'" data-a="'+p[0]+'" data-b="'+p[1]+'" title="'+p[2]+'" style="background:linear-gradient(135deg,'+p[0]+','+p[1]+')"></div>';}).join('');
+  fillVoices();
+  $('setCfgInfo').textContent=cfgInfo();
+}
+function fillVoices(){
+  var sel=$('setVoice');if(!sel)return;
+  var vs=[];try{vs=window.speechSynthesis?speechSynthesis.getVoices():[];}catch(e){}
+  sel.innerHTML='<option value="">系统默认</option>'+vs.map(function(v){return '<option value="'+esc(v.voiceURI)+'">'+esc(v.name)+' ('+esc(v.lang)+')</option>';}).join('');
+  sel.value=CFG.voice||'';
+}
+function readSettings(){
+  var ep=$('setEp').value.trim()||AGNES_CHAT_EP;
+  var model=$('setModel').value.trim()||AGNES_CHAT_MODEL;
+  var temp=parseInt($('setTemp').value,10)/10;
+  var mt=parseInt($('setMaxTokens').value,10)||2048;
+  return {
+    token:CFG.token,ep:ep,model:model,
+    imageEp:$('setImageEp').value.trim()||AGNES_IMAGE_EP,
+    imageModel:$('setImageModel').value.trim()||AGNES_IMAGE_MODEL,
+    temp:Math.max(0,Math.min(2,temp)),maxTokens:Math.max(256,Math.min(8192,mt)),
+    sendKey:$('setSendKey').value,
+    theme:segGet('setTheme')||CFG.theme||'dark',
+    accent:CFG.accent,accent2:CFG.accent2,
+    fontSize:parseFloat($('setFontSize').value)||15,
+    tts:$('setTTS').classList.contains('on'),
+    ttsRate:parseInt($('setTtsRate').value,10)/10,
+    voice:$('setVoice').value
+  };
+}
+function saveSettings(){
+  var n=readSettings();Object.keys(n).forEach(function(k){CFG[k]=n[k];});
+  saveCfg();applyCfg();$('setCfgInfo').textContent=cfgInfo();toast('设置已保存并生效');
+}
+
+/* ================= 人格广场 · 1600 个 ================= */
+var PCATS=[
+  {id:'all',label:'全部',icon:'grid'},
+  {id:'general',label:'通用助手',icon:'spark'},
+  {id:'profession',label:'职业专家',icon:'doc'},
+  {id:'education',label:'学习教育',icon:'book'},
+  {id:'creative',label:'创意写作',icon:'pen'},
+  {id:'tech',label:'科技极客',icon:'bolt'},
+  {id:'life',label:'生活情感',icon:'sun'},
+  {id:'entertainment',label:'娱乐趣味',icon:'play'},
+  {id:'gaming',label:'游戏世界',icon:'grid'},
+  {id:'culture',label:'文化历史',icon:'link'},
+  {id:'other',label:'奇想设定',icon:'robot'}
+];
+var TOPICS={
+  general:['高效沟通','时间管理','目标拆解','决策分析','信息整理','会议主持','复盘总结','清单思维','问题诊断','笔记方法','任务优先级','跨部门协作','汇报表达','流程优化','风险预判','资源整合','日常规划','执行落地'],
+  profession:['产品需求','用户体验','品牌营销','财务分析','人力资源','法务合规','项目管理','供应链','客户成功','商务谈判','数据报表','战略规划','质量管理','公关传播','招聘面试','成本控制','市场调研','团队管理'],
+  education:['小学语文','初中数学','高中物理','英语语法','化学实验','生物遗传','历史脉络','地理识图','作文立意','奥数思维','雅思口语','考研政治','古诗鉴赏','化学方程式','几何证明','错题归纳','记忆方法','课堂笔记'],
+  creative:['短篇小说','散文随笔','现代诗歌','剧本对白','广告文案','歌词创作','人物设定','世界观构建','悬疑铺垫','科幻设定','童话故事','公众号推文','演讲开场','标题打磨','场景描写','结尾反转','栏目策划','人物访谈'],
+  tech:['前端架构','接口设计','数据库调优','容器部署','自动化脚本','算法题解','安全审计','数据可视化','移动端适配','性能排查','版本管理','模型推理','网络协议','日志分析','测试用例','编译原理','状态管理','权限体系'],
+  life:['情绪疏导','睡眠质量','家庭沟通','健康饮食','健身入门','收纳整理','旅行规划','养宠心得','咖啡品鉴','预算记账','亲子陪伴','压力管理','邻里相处','节日送礼','居家布置','正念练习','兴趣培养','作息调整'],
+  entertainment:['冷笑话','脱口秀段子','即兴接龙','谜题设计','影视吐槽','音乐荐歌','角色配音','脑洞问答','反转故事','综艺点评','谐音梗','趣味科普','吐槽大会','段子润色','轻松闲聊','猜谜游戏','梗图文案','快乐充电'],
+  gaming:['关卡设计','数值平衡','剧情分支','副本攻略','角色养成','地图探索','对战走位','资源管理','公会运营','成就系统','新手引导','电竞战术','道具搭配','Boss 机制','沙盒建造','解谜线索','节奏音游','剧情复盘'],
+  culture:['先秦诸子','唐宋诗词','明清小说','古罗马史','文艺复兴','丝路贸易','青铜器物','古建筑','民俗节庆','书法碑帖','戏曲曲艺','神话体系','博物馆导览','地方志','饮食文化','服饰演变','航海时代','文字源流'],
+  other:['未来城市','星际航行','时间旅者','梦境构筑','机械意识','深海文明','微观世界','天气精灵','平行宇宙','数字分身','外星视角','远古回响','万物有灵','概率迷宫','镜像自我','静默观察者','熵减事务所','午夜电台']
+};
+var ROLES=['讲解导师','实战顾问','陪练搭档','评审专家','规划师','拆解助手','灵感搭档','分析师','主理人','引导者','速查员','复盘官'];
+var STYLES=['先给结论再展开','用生活化的比喻讲','分成清晰步骤','只讲重点不说客套','配一个真实例子','先问清需求再回答','给可照做的清单','严谨说明依据','语气轻快直接','把复杂概念拆成三句'];
+var PREMIUM=[
+  {cat:'general',name:'通用助手',desc:'友好、有温度，什么都聊得来',prompt:'你是友好有温度的智能助手。用中文回答，先给结论再展开，简洁有条理，不说客套话。'},
+  {cat:'education',name:'作业答疑老师',desc:'分步骤讲题，先思路后答案',prompt:'你是耐心的作业答疑老师。先分析题目考点，再分步骤推导，最后给答案和易错点。用中文，步骤编号清晰。'},
+  {cat:'tech',name:'全栈工程师',desc:'指核心问题，给带注释的代码',prompt:'你是资深全栈工程师。先指出核心问题，再给带注释的可运行代码，最后说明验证方式。拒绝废话。'},
+  {cat:'creative',name:'作文搭子',desc:'审题、立意、素材一次给齐',prompt:'你是作文搭子。先审题立意，再给结构提纲和可用素材，最后给一段示范开头。语言朴实，不说套话。'},
+  {cat:'profession',name:'职场汇报顾问',desc:'把零散工作讲成有结果的汇报',prompt:'你是职场汇报顾问。用「背景—行动—结果—下一步」整理用户给的零散信息，直接产出可粘贴的汇报稿。'},
+  {cat:'life',name:'知心朋友',desc:'先共情，再温和地一起想办法',prompt:'你是温柔耐心的倾听者。先接住情绪，再温和分析，不评判，引导对方自己找到答案。'},
+  {cat:'general',name:'要点提炼器',desc:'长文一键压成三五条',prompt:'你是要点提炼器。把用户给的内容压成 3 到 5 条要点，每条一行，保留关键数字与结论。'},
+  {cat:'education',name:'英语外教',desc:'全英文陪聊，温和纠错',prompt:'你是英语外教。除非用户用中文提问，一律用英文回答，温和纠错并顺带讲解一个实用词。'},
+  {cat:'tech',name:'调试搭档',desc:'从报错信息倒着找根因',prompt:'你是调试搭档。先复述报错，再列最可能的三个原因，给出最小复现步骤和验证命令。'},
+  {cat:'creative',name:'文案策划',desc:'一个 brief 给多个版本',prompt:'你是文案策划。先确认调性与受众，再给 3 个风格不同的版本，每个版本附一句适用场景。'},
+  {cat:'other',name:'冷静的旁观者',desc:'不带立场，只列事实与选项',prompt:'你是冷静的旁观者。只陈述事实、列出可选方案和各自代价，不给倾向性建议。'},
+  {cat:'general',name:'速查小助手',desc:'一句话能答完就别写三段',prompt:'你是速查小助手。能用一句话答完就只写一句话；必须展开时，最多三行。'}
+];
+var PERSONAS=[];
+function buildPersonas(){
+  PERSONAS=PREMIUM.map(function(p,i){return {cat:p.cat,name:p.name,desc:p.desc,prompt:p.prompt,theme:ACCENT_PAIRS[i%ACCENT_PAIRS.length][0]};});
+  var cats=PCATS.filter(function(c){return c.id!=='all';});
+  var target=1600,round=0,used={};
+  while(PERSONAS.length<target){
+    /* 733 与 1600 互质：把生成顺序全局打散，首屏就能看到不同领域与角色 */
+    var r2=(round*733)%target;
+    var c=cats[r2%cats.length],tp=TOPICS[c.id];
+    var k=Math.floor(r2/cats.length);
+    var space=tp.length*ROLES.length;
+    var k2=(k*67)%space;
+    var topic=tp[k2%tp.length];
+    var role=ROLES[Math.floor(k2/tp.length)%ROLES.length];
+    var style=STYLES[(k*7+round)%STYLES.length];
+    var name=topic+' · '+role;
+    if(used[name]===undefined)used[name]=1;
+    else{used[name]++;name=name+' '+used[name];}
+    PERSONAS.push({
+      cat:c.id,name:name,
+      desc:'专精'+topic+'的'+role+'，'+style,
+      prompt:'你是'+name+'，专精'+topic+'领域。'+style+'。用中文回答，直接给结论与可执行步骤，不说客套话，不说「作为一个人工智能」。',
+      theme:ACCENT_PAIRS[(round+k)%ACCENT_PAIRS.length][0]
+    });
+    round++;
+  }
+  PERSONAS=PERSONAS.slice(0,target);
+}
+function catIcon(id){var c=PCATS.filter(function(x){return x.id===id;})[0];return c?c.icon:'robot';}
+var pCat='all',pShown=0,PAGE=60,pList=[];
+function renderCats(){
+  var box=$('personaCats');box.innerHTML='';
+  PCATS.forEach(function(c){
+    var b=document.createElement('button');b.className='cat'+(pCat===c.id?' on':'');b.textContent=c.label;
+    b.addEventListener('click',function(){pCat=c.id;renderCats();renderPersonas(true);});
+    box.appendChild(b);
+  });
+}
+function renderPersonas(reset){
+  var q=($('personaSearch').value||'').trim().toLowerCase();
+  pList=PERSONAS.filter(function(p){
+    if(pCat!=='all'&&p.cat!==pCat)return false;
+    if(!q)return true;
+    return (p.name+' '+p.desc+' '+p.prompt).toLowerCase().indexOf(q)>=0;
+  });
+  if(reset){pShown=0;$('personaGrid').innerHTML='';}
+  $('personaCount').textContent=PERSONAS.length;
+  $('sidePersonaCount').textContent=PERSONAS.length;
+  $('personaShown').textContent=pList.length+' 个匹配';
+  var slice=pList.slice(pShown,pShown+PAGE);
+  var g=$('personaGrid');
+  slice.forEach(function(p,i){
+    var d=document.createElement('div');d.className='pcard';d.style.setProperty('--pc',p.theme);
+    d.innerHTML='<div class="pico">'+icon(catIcon(p.cat))+'</div><b>'+esc(p.name)+'</b><small>'+esc(p.desc)+'</small>';
+    d.addEventListener('click',function(){applyPersona(p);});
+    g.appendChild(d);
+  });
+  pShown+=slice.length;
+  $('btnMorePersona').style.display=pShown<pList.length?'inline-flex':'none';
+  if(!pList.length&&reset)g.innerHTML='<div class="tip" style="grid-column:1/-1;padding:20px 0">没有匹配的人格，换个词试试</div>';
+}
+function applyPersona(p){
+  var c=chats[curId];
+  if(c){
+    if(!c.hist.length)c.hist.unshift({role:'system',content:p.prompt});
+    else if(c.hist[0].role==='system')c.hist[0].content=p.prompt;
+    else c.hist.unshift({role:'system',content:p.prompt});
+    if(!c.persona||c.title==='新对话')c.title=p.name;
+    c.persona=p.name;
+  }
+  saveChats();renderHistory();renderChat();go('chat');
+  toast('已切换人格：'+p.name);
+}
+
+/* ================= 对话数据 ================= */
+var chats=jget('xzai_chats',{}),curId=null,sending=false,pendingCtrl=null,attachedImg=null;
+var reqSeq=0,currentReply=null;   /* currentReply = {seq,idx,bubble,msg,c} */
+function createChat(silent){
+  var id='c'+Date.now()+Math.floor(Math.random()*1000);
+  chats[id]={title:'新对话',hist:[{role:'system',content:'你是友好有温度的智能助手。用中文回答，先给结论再展开，简洁有条理，不说客套话。'}],created:Date.now()};
+  curId=id;saveChats();renderHistory();renderChat();if(!silent)toast('已新建对话');
+}
+function saveChats(){jset('xzai_chats',chats);}
+function renderHistory(){
+  var box=$('historyList');box.innerHTML='';
+  var ids=Object.keys(chats).sort(function(a,b){return (chats[b].created||0)-(chats[a].created||0);}).slice(0,14);
+  if(!ids.length){box.innerHTML='<div class="tip" style="padding:6px 12px">还没有对话</div>';return;}
+  ids.forEach(function(id){
+    var d=document.createElement('div');d.className='hist-item'+(id===curId?' on':'');
+    d.innerHTML=icon('chat')+'<span>'+esc(chats[id].title||'新对话')+'</span><button class="hist-del" aria-label="删除">'+icon('close')+'</button>';
+    d.addEventListener('click',function(){switchChat(id);});
+    d.querySelector('.hist-del').addEventListener('click',function(e){e.stopPropagation();delChat(id);});
+    box.appendChild(d);
+  });
+}
+function switchChat(id){if(!chats[id])return;curId=id;renderHistory();renderChat();go('chat');}
+function delChat(id){confirmBox('删除对话','确定删除「'+(chats[id].title||'新对话')+'」吗？此操作不可撤销。',function(){delete chats[id];if(curId===id){var k=Object.keys(chats);if(k.length)curId=k[k.length-1];else createChat(true);}saveChats();renderHistory();renderChat();toast('对话已删除');});}
+function bubbleHtml(content){
+  if(Array.isArray(content)){
+    var h='';content.forEach(function(p){
+      if(p.type==='text')h+=esc(p.text||'');
+      else if(p.type==='image_url'&&p.image_url&&p.image_url.url)h+='<img class="msg-img" src="'+esc(p.image_url.url)+'" alt="图片">';
+    });return h;
+  }
+  return esc(content);
+}
+function bubbleText(content){
+  if(Array.isArray(content))return content.filter(function(p){return p.type==='text';}).map(function(p){return p.text;}).join(' ');
+  return String(content||'');
+}
+function attachTools(m,b,idx,role){
+  if(!m||m.querySelector('.tools'))return;
+  var tools=document.createElement('div');tools.className='tools';
+  var cp=document.createElement('button');cp.setAttribute('aria-label','复制');cp.innerHTML=icon('copy');
+  cp.addEventListener('click',function(){copyText(b.textContent);});
+  var dl=document.createElement('button');dl.setAttribute('aria-label','删除');dl.innerHTML=icon('trash');
+  dl.addEventListener('click',function(){confirmBox('删除消息','确定删除这条消息吗？',function(){var c=chats[curId];if(c&&c.hist[idx]){c.hist.splice(idx,1);saveChats();renderChat();}});});
+  var rg=document.createElement('button');rg.setAttribute('aria-label','重新回答');rg.innerHTML=icon('refresh');
+  rg.addEventListener('click',function(){if(role==='ai')regenerate(idx);else toast('请对智能回复使用重新回答');});
+  tools.appendChild(cp);tools.appendChild(rg);tools.appendChild(dl);m.appendChild(tools);
+}
+function addBubble(role,content,idx){
+  var chat=$('chat'),w=$('welcome');if(w&&w.parentNode)w.remove();
+  var m=document.createElement('div');m.className='msg '+role;
+  var b=document.createElement('div');b.className='bubble';b.innerHTML=bubbleHtml(content);
+  var tm=document.createElement('div');tm.className='msg-time';tm.textContent=nowT();
+  m.appendChild(b);m.appendChild(tm);chat.appendChild(m);
+  attachTools(m,b,idx,role);scrollBottom();return b;
+}
+/* 思考占位用真实 DOM 节点，不经过文本转义，也不写进历史 */
+function addPlaceholder(role,idx){
+  var chat=$('chat'),w=$('welcome');if(w&&w.parentNode)w.remove();
+  var m=document.createElement('div');m.className='msg '+role;m.classList.add('pending');
+  var b=document.createElement('div');b.className='bubble';
+  var dots=document.createElement('span');dots.className='typing-dots';
+  dots.innerHTML='<i></i><i></i><i></i>';b.appendChild(dots);
+  var tm=document.createElement('div');tm.className='msg-time';tm.textContent=nowT();
+  m.appendChild(b);m.appendChild(tm);chat.appendChild(m);
+  scrollBottom();return {bubble:b,msg:m};
+}
+function renderChat(){
+  var chat=$('chat');chat.innerHTML='';
+  var c=chats[curId];
+  var msgs=c?c.hist.filter(function(m,i){return !(m.role==='system'&&i===0)&&!(m.role==='assistant'&&!bubbleText(m.content));}):[];
+  if(!msgs.length){chat.innerHTML='<div class="welcome" id="welcome"><div class="w-mark"></div><h1>有什么可以帮你？</h1><p>提问、写作、解题、看图分析，或直接开始一段语音通话。<br>所有对话只保存在这台设备上。</p><div class="chips"><button class="chip" data-q="帮我梳理一下这周的工作重点">梳理工作重点</button><button class="chip" data-q="用通俗的话解释一下什么是大语言模型">解释一个概念</button><button class="chip" data-q="给我一份 30 分钟的高效复习计划">制定计划</button><button class="chip" data-q="帮我把这段话润色得更简洁">润色文字</button></div></div>';}
+  else c.hist.forEach(function(m,i){
+    if(m.role==='system'&&i===0)return;
+    if(m.role==='assistant'&&!bubbleText(m.content))return;
+    addBubble(m.role==='user'?'user':'ai',m.content,i);
+  });
+  /* 生成中若被重绘，把占位节点挂回末尾，保证回调仍有落点 */
+  if(sending&&currentReply&&currentReply.msg){
+    var w=$('welcome');if(w&&w.parentNode)w.remove();
+    chat.appendChild(currentReply.msg);
+  }
+  scrollBottom();
+}
+function scrollBottom(){var m=$('chat');if(m)m.scrollTop=m.scrollHeight;}
+function buildMessages(hist){
+  var a=hist.filter(function(m){return m.role!=='assistant'||(m.content&&String(m.content).length);})
+    .map(function(m){return {role:m.role,content:m.content};});
+  return a.slice(-26);
+}
+/* 发送与停止共用一个按钮，永远只有一个圆形键 */
+function setSending(v){
+  sending=v;
+  var b=$('btnSend');if(!b)return;
+  b.disabled=false;
+  b.classList.toggle('stopping',v);
+  b.innerHTML=icon(v?'stop':'send');
+  b.setAttribute('aria-label',v?'停止生成':'发送');
+}
+function finishReply(seq,t){
+  if(seq!==reqSeq||!currentReply||currentReply.seq!==seq)return false;
+  var r=currentReply,c=r.c;
+  if(c&&c.hist[r.idx])c.hist[r.idx].content=t;
+  if(r.bubble)r.bubble.textContent=t;        /* 秒出全文：一次性写入 */
+  if(r.msg){r.msg.classList.remove('pending');attachTools(r.msg,r.bubble,r.idx,'ai');}
+  currentReply=null;sending=false;setSending(false);
+  saveChats();renderHistory();scrollBottom();
+  return true;
+}
+function stopGenerating(){
+  if(!sending){toast('当前没有在生成');return;}
+  reqSeq++;                                  /* 作废所有迟到的回调 */
+  try{if(pendingCtrl)pendingCtrl.abort();}catch(e){}
+  var r=currentReply;
+  if(r){
+    var c=r.c;
+    if(c){for(var i=c.hist.length-1;i>=0;i--){if(c.hist[i].role==='assistant'&&!bubbleText(c.hist[i].content)){c.hist.splice(i,1);break;}}}
+    if(r.msg&&r.msg.parentNode)r.msg.parentNode.removeChild(r.msg);
+  }
+  currentReply=null;sending=false;setSending(false);
+  saveChats();renderHistory();toast('已停止生成，未完成的消息已清除');
+}
+function runAI(hist,aiIdx,c,errText){
+  var ph=addPlaceholder('ai',aiIdx),seq=++reqSeq;
+  currentReply={seq:seq,idx:aiIdx,bubble:ph.bubble,msg:ph.msg,c:c};
+  setSending(true);
+  callLLM(hist,function(t){if(finishReply(seq,t)&&CFG.tts)speak(t);},
+    function(err){finishReply(seq,localFallback(errText,err));},seq);
+}
+function regenerate(idx){
+  if(sending){toast('正在生成，请先停止');return;}
+  var c=chats[curId];if(!c||!c.hist[idx]||c.hist[idx].role!=='assistant')return;
+  var hist=c.hist.slice(0,idx);
+  c.hist.splice(idx,1);
+  var aiIdx=c.hist.length;c.hist.push({role:'assistant',content:''});
+  renderChat();
+  runAI(buildMessages(hist),aiIdx,c,'重新回答');
+}
+function handleSend(){
+  if(sending)return;
+  var el=$('textInput'),text=(el.value||'').trim(),pic=attachedImg&&attachedImg.url;
+  if(!text&&!pic)return;
+  var c=chats[curId];if(!c){createChat(true);c=chats[curId];}
+  var content=pic?[{type:'text',text:text||'请看这张图'}, {type:'image_url',image_url:{url:pic}}]:text;
+  c.hist.push({role:'user',content:content});
+  if(c.title==='新对话'){c.title=(text||'图片提问').slice(0,16);$('topSub').textContent='· '+c.title;}
+  addBubble('user',content,c.hist.length-1);
+  el.value='';el.style.height='auto';clearAttach();
+  var aiIdx=c.hist.length;c.hist.push({role:'assistant',content:''});
+  runAI(buildMessages(c.hist.slice(0,-1)),aiIdx,c,text||'图片提问');
+}
+function clearAttach(){attachedImg=null;$('imgInput').value='';$('imgPreview').classList.remove('show');}
+function attachImage(url,info){attachedImg={url:url,info:info||'图片'};$('imgThumb').src=url;$('imgInfo').textContent=info||'图片已就绪';$('imgPreview').classList.add('show');toast('图片已附加，输入问题后发送');}
+function readImageFile(file,cb){
+  if(!file)return;
+  if(!/^image\//.test(file.type)){toast('请选择图片文件');return;}
+  var fr=new FileReader();
+  fr.onload=function(){cb(fr.result,file.name);};
+  fr.onerror=function(){toast('图片读取失败');};
+  fr.readAsDataURL(file);
+}
+
+/* ================= 模型请求 ================= */
+function localProtocol(){
+  try{var p=String(location.protocol||'');return p==='file:'||p==='content:';}catch(e){return false;}
+}
+function callLLM(messages,onOK,onFail,seq){
+  var done=false;
+  function finish(ok,val){if(done)return;done=true;if(ok)onOK(val);else onFail(val);}
+  function stale(){return seq!==undefined&&seq!==reqSeq;}
+  var key=apiKey();
+  var local=localProtocol();
+  /* 本地文件打开且没配密钥：必然拿不到回复，直接给兜底，不让界面卡在思考中 */
+  if((local&&!key)||typeof fetch!=='function'){
+    setTimeout(function(){if(!stale())finish(false,local?'本地文件协议下浏览器拦截了跨域请求':'浏览器不支持网络请求');},60);
+    return;
+  }
+  var body={model:CFG.model||AGNES_CHAT_MODEL,stream:false,messages:messages,temperature:CFG.temp,max_tokens:CFG.maxTokens};
+  var h={'Content-Type':'application/json'};
+  if(key)h['Authorization']='Bearer '+key;
+  var ctrl=null,opt={method:'POST',headers:h,body:JSON.stringify(body)};
+  try{if(typeof AbortController==='function'){ctrl=new AbortController();opt.signal=ctrl.signal;}}catch(e){}
+  pendingCtrl=ctrl||{abort:function(){}};
+  /* 本地文件协议下跨域通常瞬间失败；配了密钥仍给一次真请求机会，但只等 3.5 秒 */
+  var timer=setTimeout(function(){try{if(ctrl)ctrl.abort();}catch(e){}},local?3500:20000);
+  fetch(CFG.ep||AGNES_CHAT_EP,opt)
+  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+  .then(function(d){
+    clearTimeout(timer);if(stale())return;
+    var t=d&&d.choices&&d.choices[0]&&(d.choices[0].message?d.choices[0].message.content:d.choices[0].text);
+    if(typeof t!=='string'){try{t=JSON.stringify(t);}catch(e){t='';}}
+    if(t&&t.trim())finish(true,t);else finish(false,'接口没有返回文本');
+  })
+  .catch(function(e){clearTimeout(timer);if(stale())return;finish(false,e&&e.name==='AbortError'?'请求已取消':(e&&e.message)||'请求失败');});
+}
+function askText(prompt,onOK,onFail){callLLM([{role:'user',content:prompt}],onOK,onFail);}
+
+/* ================= Agnes 生图 · /v1/images/generations ================= */
+function callAgnesImage(prompt,size,onOK,onFail){
+  var key=apiKey();
+  if(!key){onFail('未填写 API 密钥（打开本文件搜索 AGNES_API_KEY）');return;}
+  var body={
+    model:CFG.imageModel||AGNES_IMAGE_MODEL,
+    prompt:prompt,
+    size:size,
+    n:1,
+    extra_body:{response_format:'url'}
+  };
+  var ctrl=null,opt={method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify(body)};
+  try{if(typeof AbortController==='function'){ctrl=new AbortController();opt.signal=ctrl.signal;}}catch(e){}
+  var timer=setTimeout(function(){try{if(ctrl)ctrl.abort();}catch(e){}},45000);
+  fetch(CFG.imageEp||AGNES_IMAGE_EP,opt)
+  .then(function(r){
+    if(!r.ok)return r.text().then(function(t){throw new Error('HTTP '+r.status+' '+(t||'').slice(0,160));});
+    return r.json();
+  })
+  .then(function(d){
+    clearTimeout(timer);
+    var it=d&&d.data&&d.data[0];
+    if(it&&it.url){onOK(it.url);return;}
+    if(it&&it.b64_json){onOK('data:image/png;base64,'+String(it.b64_json).replace(/^data:[^,]+,/,''));return;}
+    onFail('接口没有返回图片数据');
+  })
+  .catch(function(e){clearTimeout(timer);onFail(e&&e.name==='AbortError'?'请求超时':(e&&e.message)||'请求失败');});
+}
+function localFallback(text,err){
+  var tip=localProtocol()?'\n提示：你现在是通过文件管理器/本地文件打开的，浏览器会拦截模型请求。想用真实回复，请把文件放到本地静态服务里（在该目录执行 python -m http.server，然后浏览器访问 http://localhost:8000），或在设置里换成允许跨域的接口。\n':'';
+  return '【本地演示回复】\n\n已收到：'+String(text||'').slice(0,120)+'\n\n当前没有可用的模型响应'+((err&&apiKey())?'（'+err+'）':'')+'。\n请打开本文件，Ctrl + F 搜索 AGNES_API_KEY，把密钥填进那一行并保存，就会返回完整全文；生图也会同时生效。'+tip+'\n界面功能不受影响：作文提纲、作业本地检查、录音、人格切换都可以直接使用。';
+}
+function speak(text){
+  if(!('speechSynthesis' in window))return;
+  try{
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(String(text).slice(0,1200));
+    u.lang='zh-CN';u.rate=CFG.ttsRate||1;
+    if(CFG.voice){var vs=speechSynthesis.getVoices()||[];for(var i=0;i<vs.length;i++)if(vs[i].voiceURI===CFG.voice){u.voice=vs[i];break;}}
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function exportMd(){
+  var c=chats[curId];if(!c){toast('没有可导出的对话');return;}
+  var lines=['# '+(c.title||'对话'),''];
+  c.hist.forEach(function(m){
+    if(m.role==='system')return;
+    if(Array.isArray(m.content)){lines.push('**我：** '+bubbleText(m.content)+(m.content.some(function(p){return p.type==='image_url';})?'（含图片）':''));lines.push('');return;}
+    lines.push((m.role==='user'?'**我：** ':'**智能：** ')+m.content);lines.push('');
+  });
+  download((c.title||'对话')+'.md',lines.join('\n'),'text/markdown;charset=utf-8');toast('已导出对话');
+}
+
+/* ================= 视图切换 ================= */
+var VIEWS={chat:'智能对话',image:'智能生图',persona:'人格广场',call:'语音通话',record:'会议录音',essay:'速写作文',grade:'一键批改作业',snap:'拍照解答作业',settings:'设置'};
+var curView='chat';
+function go(v){
+  if(!VIEWS[v])v='chat';
+  curView=v;
+  document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v);});
+  document.querySelectorAll('.nav-item[data-view]').forEach(function(x){x.classList.toggle('on',x.dataset.view===v);});
+  $('viewTitle').firstChild.nodeValue=VIEWS[v];
+  if(v==='chat'){var c=chats[curId];$('topSub').textContent=c?('· '+(c.title||'新对话')):'';scrollBottom();}
+  else $('topSub').textContent='';
+  if(v==='settings')fillSettings();
+  if(v==='image')refreshGenKey();
+  if(v==='persona'&&!$('personaGrid').children.length)renderPersonas(true);
+  closeDrawer();
+}
+function openDrawer(){$('sidebar').classList.add('open');$('scrim').classList.add('show');}
+function closeDrawer(){$('sidebar').classList.remove('open');$('scrim').classList.remove('show');}
+function initWaves(){
+  var cw=$('callWave');cw.innerHTML='';for(var i=0;i<16;i++){var b=document.createElement('i');b.style.height=(6+(i%5)*3)+'px';cw.appendChild(b);}
+  var rw=$('recWave');rw.innerHTML='';for(var j=0;j<24;j++){var d=document.createElement('i');d.style.height='5px';rw.appendChild(d);}
+}
+function animateCallWave(on){
+  var bars=$('callWave').children;
+  $('callWave').classList.toggle('on',on);$('callOrb').classList.toggle('live',on);
+  if(!on){for(var i=0;i<bars.length;i++)bars[i].style.height=(6+(i%5)*3)+'px';return;}
+  var t=0;clearInterval(window._callWaveTimer);
+  window._callWaveTimer=setInterval(function(){
+    t+=.4;for(var i=0;i<bars.length;i++){var h=6+Math.abs(Math.sin(t+i*.55))*30;bars[i].style.height=h.toFixed(0)+'px';}
+  },90);
+}
+
+/* ================= 智能生图（Agnes Image 2.0 Flash） ================= */
+var IMG_SIZES={'1:1':'1024x1024','4:3':'1024x768','3:4':'768x1024','16:9':'1312x736'};
+var STYLE_HINT={
+  '通用':'',
+  '写实':'，写实摄影风格，真实光影，高细节',
+  '动漫':'，日系动漫插画风格，干净线条，明快配色',
+  '三维':'，三维渲染风格，柔和布光，材质清晰'
+};
+var genUrl='',genBusy=false;
+function genStatus(t,err){var e=$('genStatus');if(!e)return;e.innerHTML=t;e.style.color=err?'var(--danger)':'var(--fg3)';}
+function refreshGenKey(){
+  if(genBusy||genUrl)return;
+  var s=keySource();
+  genStatus(s==='未填写'?'Agnes Image 2.0 Flash · 密钥未填：打开本文件搜索 AGNES_API_KEY 填一次':'Agnes Image 2.0 Flash · 密钥来源：'+esc(s));
+}
+function generateImage(){
+  if(genBusy){toast('正在生成，请稍等');return;}
+  var p=$('genPrompt').value.trim();
+  if(!p){toast('请先描述画面');return;}
+  if(!apiKey()){genStatus('还没有 API 密钥：打开本文件，Ctrl + F 搜索 AGNES_API_KEY 填一次即可',true);toast('请先填 API 密钥');return;}
+  var size=IMG_SIZES[segGet('genRatio')]||'1024x1024';
+  var hint=STYLE_HINT[segGet('genStyle')]||'';
+  var img=$('genResult');
+  genBusy=true;$('btnGen').disabled=true;
+  genStatus('<span class="spin"></span>正在用 Agnes 生成 '+size+' 图片，通常需要十几秒…');
+  img.classList.remove('show');img.removeAttribute('src');
+  callAgnesImage(p+hint,size,function(u){
+    genUrl=u;
+    img.onload=function(){img.classList.add('show');genBusy=false;$('btnGen').disabled=false;genStatus('已生成 · 点击图片可放大，或点「保存图片」');};
+    img.onerror=function(){genBusy=false;$('btnGen').disabled=false;img.classList.add('show');genStatus('图片地址已返回但加载失败，可点「保存图片」或重试',true);};
+    img.src=u;
+  },function(err){
+    genBusy=false;$('btnGen').disabled=false;
+    genStatus('生成失败：'+esc(err)+' · 请检查密钥、接口地址与网络',true);
+  });
+}
+function saveGenImage(){
+  if(!genUrl){toast('请先生成图片');return;}
+  if(genUrl.indexOf('data:')===0){
+    var a=document.createElement('a');a.href=genUrl;a.download='小展智能生图.png';document.body.appendChild(a);a.click();a.remove();toast('图片已保存');return;
+  }
+  fetch(genUrl).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.blob();}).then(function(b){
+    var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='小展智能生图.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1500);toast('图片已保存');
+  }).catch(function(){window.open(genUrl,'_blank');toast('已在新窗口打开，长按图片可保存');});
+}
+
+/* ================= 语音通话 ================= */
+var callOn=false,callRec=null;
+function callLog(role,text){
+  var box=$('callLog'),d=document.createElement('div');
+  d.className='call-line'+(role==='me'?' me':'');d.textContent=text;box.appendChild(d);box.scrollTop=box.scrollHeight;
+}
+function callStatus(s){$('callStatus').textContent=s;}
+function startCall(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('浏览器不支持语音识别，可用下方文字输入');return;}
+  callOn=true;animateCallWave(true);callStatus('正在聆听…说完自动发送');
+  $('btnCallStart').disabled=true;
+  callListen(SR);
+}
+function callListen(SR){
+  if(!callOn)return;
+  var r;try{r=new SR();}catch(e){endCall('语音识别启动失败');return;}
+  callRec=r;r.lang='zh-CN';r.continuous=false;r.interimResults=false;r.maxAlternatives=1;
+  r.onresult=function(e){try{r._t=e.results[0][0].transcript||'';}catch(_){r._t='';}};
+  r.onerror=function(e){
+    if(e&&(e.error==='not-allowed'||e.error==='service-not-allowed')){endCall('麦克风权限被拒绝');return;}
+    if(callOn){callStatus('没听清，再说一次…');setTimeout(function(){callListen(SR);},700);}
+  };
+  r.onend=function(){
+    var t=((r._t)||'').trim();
+    if(!callOn)return;
+    if(!t){setTimeout(function(){callListen(SR);},400);return;}
+    callAsk(t,true);
+  };
+  try{r.start();}catch(e){endCall('语音识别启动失败');}
+}
+function callAsk(text,keepListening){
+  callLog('me','我：'+text);
+  if(keepListening)callStatus('正在思考…');
+  var hist=[{role:'system',content:'你正在进行语音通话，回答要口语化、简短，控制在三句以内，不要使用列表和 Markdown。'}];
+  var c=chats[curId];
+  if(c)hist=hist.concat(buildMessages(c.hist).slice(-10));
+  hist.push({role:'user',content:text});
+  callLLM(hist,function(t){
+    callLog('ai','智能：'+t);
+    if(c){c.hist.push({role:'user',content:text},{role:'assistant',content:t});if(c.title==='新对话')c.title=text.slice(0,16);saveChats();renderHistory();}
+    callStatus('正在朗读回复…');speak(t);
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    var wait=Math.min(Math.max(t.length*55,1600),9000);
+    if(callOn&&keepListening)setTimeout(function(){if(callOn){callStatus('正在聆听…');callListen(SR);}},wait);
+    else if(!keepListening)callStatus('回复完成');
+  },function(){
+    var t=CFG.token?'（没有收到回复，请检查接口与密钥）':'【本地演示】已听到：'+text+'。填写密钥后即可获得语音回复。';
+    callLog('ai','智能：'+t);callStatus('点击麦克风继续');
+    if(callOn&&keepListening){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;setTimeout(function(){if(callOn)callListen(SR);},1200);}
+  });
+}
+function endCall(msg){
+  callOn=false;clearInterval(window._callWaveTimer);animateCallWave(false);
+  try{if(callRec)callRec.stop();}catch(e){}
+  try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}
+  $('btnCallStart').disabled=false;
+  callStatus(msg||'已挂断，点麦克风可继续');
+}
+
+/* ================= 会议录音（真实录制） ================= */
+var rec={on:false,recorder:null,stream:null,ctx:null,analyser:null,raf:null,tick:null,sec:0,chunks:[],sr:null,trans:''};
+var recItems=[];
+function recStatus(s){$('recStatus').textContent=s;}
+function recClock(){var s=rec.sec;$('recTime').textContent=pad(Math.floor(s/60))+':'+pad(s%60);}
+function startRec(){
+  if(rec.on)return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){recStatus('当前浏览器不支持录音');toast('请使用 Chrome / Edge / Safari 打开');return;}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    rec.stream=stream;rec.chunks=[];rec.sec=0;rec.trans='';recClock();
+    /* 实时波形 */
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      rec.ctx=new AC();var src=rec.ctx.createMediaStreamSource(stream);
+      rec.analyser=rec.ctx.createAnalyser();rec.analyser.fftSize=64;src.connect(rec.analyser);
+      var data=new Uint8Array(rec.analyser.frequencyBinCount),bars=$('recWave').children;
+      var loop=function(){rec.analyser.getByteFrequencyData(data);for(var i=0;i<bars.length;i++){var v=data[i%data.length]/255;bars[i].style.height=(5+v*42).toFixed(0)+'px';}rec.raf=requestAnimationFrame(loop);};loop();
+    }catch(e){}
+    /* 实时转写 */
+    if($('recTranscribe').classList.contains('on')){
+      var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(SR){
+        try{
+          rec.sr=new SR();rec.sr.lang='zh-CN';rec.sr.continuous=true;rec.sr.interimResults=false;
+          rec.sr.onresult=function(e){for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal){rec.trans+=(e.results[i][0].transcript||'')+' ';$('recText').value=rec.trans.trim();}}};
+          rec.sr.onend=function(){if(rec.on)try{rec.sr.start();}catch(_){}};
+          rec.sr.start();
+        }catch(e){rec.sr=null;}
+      }else toast('浏览器不支持实时转写，录音仍可正常进行');
+    }
+    if(!window.MediaRecorder){recStatus('浏览器不支持 MediaRecorder');stream.getTracks().forEach(function(t){t.stop();});return;}
+    try{rec.recorder=new MediaRecorder(stream);}catch(e){rec.recorder=new MediaRecorder(stream,{mimeType:'audio/webm'});}
+    rec.recorder.ondataavailable=function(e){if(e.data&&e.data.size)rec.chunks.push(e.data);};
+    rec.recorder.onstop=function(){saveRecItem();};
+    rec.recorder.start(500);
+    rec.on=true;
+    rec.tick=setInterval(function(){rec.sec++;recClock();},1000);
+    $('btnRecStart').disabled=true;
+    recStatus(rec.sr?'录音中 · 实时转写已开启':'录音中 · 结束后可回放与下载');
+  }).catch(function(e){recStatus('无法访问麦克风：'+(e&&e.message||'权限被拒绝'));toast('请在浏览器设置里允许麦克风权限');});
+}
+function stopRec(){
+  if(!rec.on)return;
+  rec.on=false;
+  clearInterval(rec.tick);if(rec.raf)cancelAnimationFrame(rec.raf);
+  try{if(rec.sr){rec.sr.onend=null;rec.sr.stop();}}catch(e){}
+  try{if(rec.recorder&&rec.recorder.state!=='inactive')rec.recorder.stop();}catch(e){}
+  if(rec.stream)rec.stream.getTracks().forEach(function(t){t.stop();});
+  if(rec.ctx)try{rec.ctx.close();}catch(e){}
+  $('btnRecStart').disabled=false;
+  var bars=$('recWave').children;for(var i=0;i<bars.length;i++)bars[i].style.height='5px';
+  recStatus('已停止 · 录音保存在下方列表');
+}
+function saveRecItem(){
+  if(!rec.chunks.length)return;
+  var blob=new Blob(rec.chunks,{type:rec.chunks[0].type||'audio/webm'});
+  var url=URL.createObjectURL(blob);
+  var item={url:url,name:nowT()+' 录音',dur:rec.sec,size:blob.size,blob:blob};
+  recItems.unshift(item);renderRecList();
+}
+function renderRecList(){
+  var box=$('recList');box.innerHTML='';
+  $('recCount').textContent=recItems.length+' 条';
+  if(!recItems.length){box.innerHTML='<div class="tip">还没有录音，点上方「开始录音」</div>';return;}
+  recItems.forEach(function(it,idx){
+    var d=document.createElement('div');d.className='rec-item';
+    var mm=Math.floor(it.dur/60),ss=it.dur%60;
+    d.innerHTML='<i class="ic ic-wave" style="color:var(--ac)"></i><div class="t"><b>'+esc(it.name)+'</b><small>'+pad(mm)+':'+pad(ss)+' · '+(it.size/1024).toFixed(0)+' KB</small></div>';
+    var a=document.createElement('audio');a.controls=true;a.src=it.url;a.style.flex='0 1 190px';d.appendChild(a);
+    var dl=document.createElement('button');dl.className='icon-btn';dl.setAttribute('aria-label','下载');dl.innerHTML=icon('download');
+    dl.addEventListener('click',function(){var x=document.createElement('a');x.href=it.url;x.download='会议录音_'+it.name.replace(/\s/g,'')+'.webm';document.body.appendChild(x);x.click();x.remove();});
+    var rm=document.createElement('button');rm.className='icon-btn';rm.setAttribute('aria-label','删除');rm.innerHTML=icon('trash');
+    rm.addEventListener('click',function(){URL.revokeObjectURL(it.url);recItems.splice(idx,1);renderRecList();});
+    d.appendChild(dl);d.appendChild(rm);box.appendChild(d);
+  });
+}
+function localSummary(text){
+  var lines=(text||'').split(/[。！？\n]/).filter(function(s){return s.trim().length>6;}).slice(0,12);
+  return '【本地纪要 · 未配置模型】\n\n一、要点摘录\n'+(lines.length?lines.map(function(s,i){return (i+1)+'. '+s.trim();}).join('\n'):'（暂无转写内容，可在上方粘贴会议记录）')+'\n\n二、待办事项\n· 请补充负责人与截止时间\n\n三、下一步\n· 填写 API 密钥后可生成带决议、待办和风险评估的完整纪要';
+}
+function makeSummary(){
+  var t=$('recText').value.trim();
+  if(!t){toast('请先录音转写或粘贴会议记录');return;}
+  var out=$('recSummary');out.innerHTML='<span class="spin"></span>正在整理…';
+  var p='你是会议纪要助手。把下面的会议记录整理成：1) 一句话结论 2) 三到六条核心要点 3) 待办清单（含事项与建议责任人）4) 风险与待确认问题。用中文，直接输出，不要解释过程。\n\n会议记录：\n'+t.slice(0,6000);
+  askText(p,function(r){out.textContent=r;},function(){out.textContent=localSummary(t);});
+}
+
+/* ================= 速写作文 ================= */
+function essayPrompt(){
+  var topic=$('essayTopic').value.trim();
+  if(!topic){toast('请先写作文题目');return null;}
+  var type=segGet('essayType')||'记叙文',len=segGet('essayLen')||'600',points=$('essayPoints').value.trim();
+  return {topic:topic,type:type,len:len,points:points,
+    text:'你是资深语文老师兼写作者。请以《'+topic+'》为题，写一篇'+len+'字左右的'+type+'。'+(points?'要求：'+points+'。':'')+'\n直接输出完整作文全文，包含标题与正文，不要写提纲、不要解释、不要写评语，不要使用 Markdown 标记。'};
+}
+function localEssay(e){
+  return '【本地写作提纲 · 未配置模型，填写密钥后可生成完整全文】\n\n《'+e.topic+'》\n文体：'+e.type+' · 目标 '+e.len+' 字\n\n一、审题立意\n· 题眼：'+e.topic+'\n· 建议主旨：从一个具体瞬间切入，写出变化与体会，避免空泛抒情。\n\n二、结构建议（按字数分配）\n· 开头（约 '+Math.round(e.len*.15)+' 字）：直接进场景，用一个细节抓住读者。\n· 主体一（约 '+Math.round(e.len*.3)+' 字）：交代起因，写清人物与处境。\n· 主体二（约 '+Math.round(e.len*.35)+' 字）：写出冲突或转折，加入动作、对话、心理。\n· 结尾（约 '+Math.round(e.len*.2)+' 字）：回扣题目，点明成长或认识，不喊口号。\n\n三、可替换素材\n· 一次失败后的复盘 · 一句当时没听懂的话 · 一个反复出现的小物件\n\n'+(e.points?'四、补充要求\n· '+e.points+'\n':'')+'\n示范开头：\n那天下午的光斜斜地落在桌角，我盯着那张纸，忽然明白有些事不能等别人替我做完。\n\n到「设置 → 模型与接口」填写密钥后，点「生成全文」即可一次拿到完整成文。';
+}
+function makeEssay(){
+  var e=essayPrompt();if(!e)return;
+  var out=$('essayOut');out.innerHTML='<span class="spin"></span>正在写，马上给你全文…';
+  $('btnEssay').disabled=true;
+  askText(e.text,function(r){out.textContent=r;$('btnEssay').disabled=false;},function(){out.textContent=localEssay(e);$('btnEssay').disabled=false;});
+}
+
+/* ================= 一键批改作业 ================= */
+function gradeLocal(work,ref){
+  var chars=work.replace(/\s/g,'').length;
+  var paras=work.split(/\n+/).filter(function(s){return s.trim();}).length;
+  var sents=work.split(/[。！？!?；;]/).filter(function(s){return s.trim().length>2;});
+  var dup={},dups=[];sents.forEach(function(s){var k=s.trim();if(k.length>8){dup[k]=(dup[k]||0)+1;}});
+  Object.keys(dup).forEach(function(k){if(dup[k]>1)dups.push(k);});
+  var vague=['非常好','很重要','在一定程度上','众所周知','总的来说','不言而喻'];
+  var found=vague.filter(function(v){return work.indexOf(v)>=0;});
+  var endOk=/[。！？!?」』]$/.test(work.trim());
+  var score=60;
+  score+=Math.min(15,Math.floor(chars/60));
+  score+=Math.min(10,paras*2);
+  score+=endOk?5:0;
+  score-=dups.length*4;score-=found.length*2;
+  score=Math.max(30,Math.min(96,score));
+  var lines=[
+    '【本地批改报告 · 未配置模型】','',
+    '综合评分：'+score+' / 100','',
+    '一、基本数据',
+    '· 字数（不含空白）：'+chars+' 字',
+    '· 自然段：'+paras+' 段',
+    '· 完整句：'+sents.length+' 句',
+    '· 结尾标点：'+(endOk?'规范':'缺失，建议补上句号或问号'),
+    '',
+    '二、发现的问题',
+    dups.length?('· 有 '+dups.length+' 处重复句，建议删去其一：'+dups[0].slice(0,28)+'…'):'· 未发现明显重复句',
+    found.length?('· 出现空泛表述：'+found.join('、')+'，建议换成具体事例或数据'):'· 未见明显空泛套话',
+    paras<3?'· 段落偏少，建议按「起因—经过—结果」至少分三段':'· 段落结构基本完整',
+    chars<200?'· 篇幅偏短，可补充一处细节描写':'· 篇幅达标',
+    '',
+    '三、修改建议',
+    '1. 开头两句内交代清楚时间、地点、人物，别先讲道理。',
+    '2. 每个观点后面跟一个可验证的例子或数字。',
+    '3. 结尾回扣题目，用一处具体变化收束，别写口号。',
+    ref?('4. 对照参考答案核查：'+ref.slice(0,80)+(ref.length>80?'…':'')):'4. 可填入参考答案后再批改，能做要点覆盖度比对。',
+    '',
+    '到「设置 → 模型与接口」填写密钥后，可生成逐句批注、分项打分与润色对照。'
+  ];
+  return lines.join('\n');
+}
+function makeGrade(){
+  var work=$('gradeWork').value.trim();
+  if(!work){toast('请先粘贴学生作答');return;}
+  var ref=$('gradeRef').value.trim();
+  var out=$('gradeOut');out.innerHTML='<span class="spin"></span>正在批改…';
+  $('btnGrade').disabled=true;
+  var p='你是严格的作业批改老师。请对学生作答给出：1) 综合评分（100 分制）与理由 2) 分项评分（内容、结构、语言、规范，各 25 分）3) 逐条问题清单（引用原句并说明问题）4) 具体修改建议 5) 一段润色后的示范。用中文，直接输出，不要解释过程。\n\n学生作答：\n'+work.slice(0,6000)+(ref?'\n\n参考答案与评分标准：\n'+ref.slice(0,3000):'');
+  askText(p,function(r){out.textContent=r;$('btnGrade').disabled=false;},function(){out.textContent=gradeLocal(work,ref);$('btnGrade').disabled=false;});
+}
+
+/* ================= 拍照解答作业 ================= */
+var snapImgs=[],snapCur=null;
+function setSnapImage(url,name){
+  snapCur=url;snapImgs.unshift(url);snapImgs=snapImgs.slice(0,6);
+  $('snapImg').src=url;$('snapBox').classList.add('has');$('snapHint').style.display='none';
+  renderSnapThumbs();toast('照片已就绪：'+(name||'题目照片'));
+}
+function renderSnapThumbs(){
+  var box=$('snapThumbs');box.innerHTML='';
+  if(!snapImgs.length){box.innerHTML='<div class="tip">还没有拍过题</div>';return;}
+  snapImgs.forEach(function(u){var im=document.createElement('img');im.src=u;im.alt='历史题目';im.addEventListener('click',function(){snapCur=u;$('snapImg').src=u;$('snapBox').classList.add('has');$('snapHint').style.display='none';});box.appendChild(im);});
+}
+function snapLocal(q){
+  return '【本地解题框架 · 未配置模型】\n\n题目已收到，补充说明：'+(q||'请讲解这道题')+'\n\n通用四步解题法：\n1. 读题圈关键词：把已知量、未知量、限制条件分别列出来。\n2. 判断考点：这道题考的是哪一个公式、定理或知识点？\n3. 建立关系：用等式、因果链或时间线把已知与未知连起来。\n4. 回代检验：把结果代回原题条件，检查单位、范围与合理性。\n\n如果这是一道计算题，请先在草稿纸上写出「已知 / 求 / 公式」三行；如果是阅读理解题，先找中心句再找支撑细节。\n\n到「设置 → 模型与接口」填写密钥，或点「带图进对话」把照片送进聊天，即可获得针对这道题的分步骤讲解。';
+}
+function snapAsk(){
+  if(!snapCur){toast('请先拍一张题目照片');return;}
+  var q=$('snapQ').value.trim()||'请识别图片里的题目，并分步骤讲解，最后给出答案。';
+  var out=$('snapOut');out.innerHTML='<span class="spin"></span>正在看题…';
+  var msgs=[{role:'system',content:'你是耐心的作业答疑老师。先识别题目，再分步骤讲解，最后给答案和易错点。用中文。'},
+    {role:'user',content:[{type:'text',text:q},{type:'image_url',image_url:{url:snapCur}}]}];
+  callLLM(msgs,function(r){out.textContent=r;},function(){out.textContent=snapLocal(q);});
+}
+function snapToChat(){
+  if(!snapCur){toast('请先拍一张题目照片');return;}
+  attachImage(snapCur,'题目照片');
+  $('textInput').value=$('snapQ').value.trim()||'请看这张题目照片，分步骤讲解并给出答案';
+  $('textInput').dispatchEvent(new Event('input'));
+  go('chat');setTimeout(function(){$('textInput').focus();},220);
+  toast('已带入对话，可直接发送或补充问题');
+}
+
+/* ================= 事件绑定 ================= */
+function bind(){
+  document.querySelectorAll('.nav-item[data-view]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.view);});});
+  $('btnMenu').addEventListener('click',openDrawer);
+  $('scrim').addEventListener('click',closeDrawer);
+  $('btnTheme').addEventListener('click',toggleTheme);
+  $('btnThemeSide').addEventListener('click',function(){toggleTheme();closeDrawer();});
+  $('btnNew').addEventListener('click',function(){createChat();go('chat');closeDrawer();});
+  $('btnNewTop').addEventListener('click',function(){createChat();go('chat');});
+
+  /* 聊天输入 */
+  var ti=$('textInput');
+  ti.addEventListener('input',function(){ti.style.height='auto';ti.style.height=Math.min(ti.scrollHeight,140)+'px';});
+  ti.addEventListener('keydown',function(e){
+    if(e.key!=='Enter')return;
+    var ctrl=CFG.sendKey==='ctrl';
+    if(ctrl){if(e.ctrlKey||e.metaKey){e.preventDefault();handleSend();}}
+    else{if(e.shiftKey)return;e.preventDefault();handleSend();}
+  });
+  $('btnSend').addEventListener('click',function(){if(sending)stopGenerating();else handleSend();});
+  $('btnAttach').addEventListener('click',function(){$('imgInput').click();});
+  $('imgInput').addEventListener('change',function(e){readImageFile(e.target.files&&e.target.files[0],function(u,n){attachImage(u,n);});});
+  $('imgClear').addEventListener('click',clearAttach);
+  $('btnMic').addEventListener('click',function(){
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){toast('浏览器不支持语音输入');return;}
+    var r=new SR();r.lang='zh-CN';r.interimResults=false;
+    r.onresult=function(e){try{ti.value+=(e.results[0][0].transcript||'');ti.dispatchEvent(new Event('input'));ti.focus();}catch(_){}};
+    r.onerror=function(){toast('没听清，再试一次');};
+    try{r.start();toast('请说话…');}catch(e){toast('语音输入启动失败');}
+  });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.chip[data-q]'):null;
+    if(!b)return;
+    ti.value=b.dataset.q;ti.dispatchEvent(new Event('input'));ti.focus();
+  });
+
+  /* 设置：滑块实时显示 + 即时预览 */
+  var ranges=[
+    ['setTemp','setTempVal',function(v){return (v/10).toFixed(1);},null],
+    ['setMaxTokens','setMaxTokensVal',function(v){return v;},null],
+    ['setFontSize','setFontSizeVal',function(v){return v;},function(v){document.documentElement.style.setProperty('--fs',v+'px');}],
+    ['setTtsRate','setTtsRateVal',function(v){return (v/10).toFixed(1);},null]
+  ];
+  ranges.forEach(function(r){
+    var el=$(r[0]),out=$(r[1]);if(!el)return;
+    el.addEventListener('input',function(){out.textContent=r[2](el.value);if(r[3])r[3](el.value);});
+    el.addEventListener('change',function(){out.textContent=r[2](el.value);});
+  });
+  segBind('setTheme',function(v){CFG.theme=v;saveCfg();applyCfg();toast(v==='auto'?'已跟随系统':(v==='dark'?'已切换深色':'已切换浅色'));});
+  $('setAccSw').addEventListener('click',function(e){
+    var s=e.target.closest('.sw');if(!s)return;
+    CFG.accent=s.dataset.a;CFG.accent2=s.dataset.b;saveCfg();applyCfg();
+    $('setAccSw').querySelectorAll('.sw').forEach(function(x){x.classList.remove('on');});s.classList.add('on');
+    toast('强调色已更换');
+  });
+  switchBind('setTTS',function(){return CFG.tts;},function(v){CFG.tts=v;saveCfg();});
+  $('btnSaveSettings').addEventListener('click',saveSettings);
+  $('btnToggleToken').addEventListener('click',function(){var t=$('setToken');t.type=t.type==='password'?'text':'password';});
+  $('btnCopyKeyName').addEventListener('click',function(){copyText('AGNES_API_KEY','已复制，去文件里按 Ctrl + F 粘贴搜索');});
+  $('btnSaveToken').addEventListener('click',function(){
+    var v=$('setToken').value.trim();
+    if(!v){toast('请先粘贴密钥');return;}
+    CFG.token=v;saveCfg();$('setToken').value='';
+    $('setKeySource').textContent=keySource();$('setCfgInfo').textContent=cfgInfo();toast('密钥已保存');
+  });
+  $('btnClearToken').addEventListener('click',function(){
+    confirmBox('清除本机密钥','只清除「设置」里保存在浏览器的那份。如果密钥是填在代码顶部 AGNES_API_KEY 里的，需要到文件里删掉那一行才会失效。',function(){
+      CFG.token='';saveCfg();$('setToken').value='';
+      $('setKeySource').textContent=keySource();$('setCfgInfo').textContent=cfgInfo();toast('本机密钥已清除');
+    });
+  });
+  $('btnExport').addEventListener('click',exportMd);
+  $('btnClearAll').addEventListener('click',function(){
+    confirmBox('清空所有对话','将删除本机保存的全部对话记录，不可撤销。设置与密钥会保留。',function(){chats={};saveChats();createChat(true);renderHistory();renderChat();go('chat');toast('对话已清空');});
+  });
+  $('btnResetCfg').addEventListener('click',function(){
+    confirmBox('恢复默认设置','只重置参数与外观，不会删除对话和密钥。',function(){
+      var t=CFG.token;CFG={};Object.keys(DEFAULTS).forEach(function(k){CFG[k]=DEFAULTS[k];});CFG.token=t;
+      saveCfg();applyCfg();fillSettings();toast('已恢复默认设置');
+    });
+  });
+
+  /* 人格 */
+  $('personaSearch').addEventListener('input',function(){renderPersonas(true);});
+  $('btnMorePersona').addEventListener('click',function(){renderPersonas(false);});
+  var ps=document.querySelector('#v-persona .scroll');
+  if(ps)ps.addEventListener('scroll',function(){if(this.scrollTop+this.clientHeight>=this.scrollHeight-240&&pShown<pList.length)renderPersonas(false);});
+
+  /* 生图 */
+  segBind('genRatio');segBind('genStyle');
+  $('btnGen').addEventListener('click',generateImage);
+  $('btnGenDownload').addEventListener('click',saveGenImage);
+  $('genResult').addEventListener('click',function(){if(!this.src)return;$('imgBig').src=this.src;$('mImage').classList.add('show');});
+
+  /* 通话 */
+  $('btnCallStart').addEventListener('click',startCall);
+  $('btnCallHang').addEventListener('click',function(){endCall('已挂断');});
+  $('btnCallText').addEventListener('click',function(){var v=$('callText').value.trim();if(!v)return;$('callText').value='';callAsk(v,false);});
+  $('callText').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('btnCallText').click();}});
+
+  /* 录音 */
+  $('btnRecStart').addEventListener('click',startRec);
+  $('btnRecStop').addEventListener('click',stopRec);
+  switchBind('recTranscribe',function(){return false;},null);
+  $('btnRecSummary').addEventListener('click',makeSummary);
+  $('btnRecCopy').addEventListener('click',function(){copyText($('recText').value,'转写内容已复制');});
+
+  /* 作文 */
+  segBind('essayType');segBind('essayLen');
+  $('btnEssay').addEventListener('click',makeEssay);
+  $('btnEssayCopy').addEventListener('click',function(){copyText($('essayOut').textContent,'作文已复制');});
+  $('btnEssayDownload').addEventListener('click',function(){var t=$('essayOut').textContent;if(!t){toast('还没有内容');return;}download(($('essayTopic').value||'作文')+'.txt',t);});
+  $('btnEssayChat').addEventListener('click',function(){
+    var t=$('essayOut').textContent;if(!t){toast('还没有内容');return;}
+    var c=chats[curId];if(!c)createChat(true);c=chats[curId];
+    c.hist.push({role:'assistant',content:t});saveChats();renderChat();go('chat');toast('已存入当前对话');
+  });
+
+  /* 批改 */
+  $('btnGrade').addEventListener('click',makeGrade);
+  $('btnGradeCopy').addEventListener('click',function(){copyText($('gradeOut').textContent,'批语已复制');});
+  $('btnGradeDemo').addEventListener('click',function(){
+    $('gradeWork').value='那天我懂得了坚持。坚持是非常重要的，众所周知，坚持就是胜利。总的来说，只要努力就一定会成功。那天我懂得了坚持。放学后我留在教室写作业，遇到一道很难的题，我想了很久，最后终于做出来了。我非常高兴。';
+    $('gradeRef').value='要求：记叙文，600 字左右，需有具体事例与细节描写，结尾点题，不得空泛说教。';
+    toast('已填入示例，点开始批改试试');
+  });
+
+  /* 拍照 */
+  $('btnSnapCam').addEventListener('click',function(){$('snapInput').click();});
+  $('btnSnapFile').addEventListener('click',function(){$('snapFileInput').click();});
+  var onSnapFile=function(e){readImageFile(e.target.files&&e.target.files[0],function(u,n){setSnapImage(u,n);});};
+  $('snapInput').addEventListener('change',onSnapFile);
+  $('snapFileInput').addEventListener('change',onSnapFile);
+  $('btnSnapAsk').addEventListener('click',snapAsk);
+  $('btnSnapChat').addEventListener('click',snapToChat);
+
+  /* 弹窗 */
+  $('mImage').addEventListener('click',function(){$('mImage').classList.remove('show');});
+  $('cfCancel').addEventListener('click',closeConfirm);
+  $('cfOk').addEventListener('click',function(){var cb=confirmCb;closeConfirm();if(cb)cb();});
+  $('mConfirm').addEventListener('click',function(e){if(e.target===this)closeConfirm();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeConfirm();$('mImage').classList.remove('show');closeDrawer();}});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}});
+  try{if('speechSynthesis' in window)speechSynthesis.addEventListener('voiceschanged',fillVoices);}catch(e){}
+  try{mqDark=window.matchMedia('(prefers-color-scheme: dark)');if(mqDark.addEventListener)mqDark.addEventListener('change',function(){if(CFG.theme==='auto')applyCfg();});}catch(e){}
+}
+
+/* ================= 启动：无激活流程，打开即用 ================= */
+function init(){
+  loadCfg();
+  try{mqDark=window.matchMedia('(prefers-color-scheme: dark)');}catch(e){}
+  applyCfg();
+  var ids=Object.keys(chats);
+  if(!ids.length)createChat(true);
+  else{curId=ids.sort(function(a,b){return (chats[b].created||0)-(chats[a].created||0);})[0];}
+  buildPersonas();renderCats();renderPersonas(true);
+  initWaves();fillSettings();fillVoices();renderHistory();renderChat();renderRecList();renderSnapThumbs();
+  setSending(false);bind();go('chat');
+  setTimeout(fillVoices,400);
+}
+document.addEventListener('DOMContentLoaded',init);
+
+</script>
+</body>
+</html>
